@@ -2,9 +2,10 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FA">
+    android:background="@color/surface">
 
     <!-- ================= MAIN CONTENT ================= -->
 
@@ -44,16 +45,16 @@
                     android:layout_height="wrap_content"
                     android:text="@string/main_greeting"
                     android:textSize="13sp"
-                    android:textColor="#757575"/>
+                    android:textColor="@color/text_secondary"/>
 
                 <TextView
                     android:id="@+id/tvUserEmail"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="email@example.com"
+                    tools:text="email@example.com"
                     android:textSize="17sp"
                     android:textStyle="bold"
-                    android:textColor="#1A237E"
+                    android:textColor="@color/brand_primary"
                     android:maxLines="1"
                     android:ellipsize="end"/>
             </LinearLayout>
@@ -65,7 +66,7 @@
                 android:src="@android:drawable/ic_menu_preferences"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/main_settings"
-                app:tint="#1A237E"/>
+                app:tint="@color/brand_primary"/>
         </LinearLayout>
 
         <!-- CARD WALLET -->
@@ -80,7 +81,7 @@
             android:layout_marginBottom="8dp"
             app:cardCornerRadius="18dp"
             app:cardElevation="6dp"
-            app:cardBackgroundColor="#2E7D32">
+            app:cardBackgroundColor="@color/income_green">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -92,7 +93,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/main_balance_label"
-                    android:textColor="#E0F2F1"
+                    android:textColor="@color/wallet_text_soft"
                     android:textSize="12sp"
                     android:letterSpacing="0.1"
                     android:textStyle="bold"/>
@@ -101,7 +102,7 @@
                     android:id="@+id/tvBalance"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="0 đ"
+                    tools:text="0 đ"
                     android:textColor="@android:color/white"
                     android:textSize="28sp"
                     android:textStyle="bold"
@@ -119,7 +120,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/main_income"
-                        android:textColor="#C8E6C9"
+                        android:textColor="@color/wallet_income_text"
                         android:textSize="12sp"/>
 
                     <TextView
@@ -128,7 +129,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/main_expense"
-                        android:textColor="#FFCDD2"
+                        android:textColor="@color/wallet_expense_text"
                         android:textSize="12sp"
                         android:gravity="end"/>
                 </LinearLayout>
@@ -141,8 +142,8 @@
                     android:layout_marginTop="14dp"
                     android:max="100"
                     android:progress="0"
-                    android:progressTint="#DEFF9A"
-                    android:progressBackgroundTint="#4CAF50"/>
+                    android:progressTint="@color/budget_progress"
+                    android:progressBackgroundTint="@color/budget_track"/>
 
                 <TextView
                     android:id="@+id/tvBudgetDisplay"
@@ -150,7 +151,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="@string/main_budget_unset"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/white"
                     android:textSize="13sp"
                     android:textStyle="italic"
                     android:clickable="true"
@@ -161,7 +162,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:background="#33FFFFFF"
+                    android:background="@color/wallet_overlay"
                     android:padding="10dp"
                     android:text="@string/main_budget_unset"
                     android:textColor="@android:color/white"
@@ -175,17 +176,17 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilSearch"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
             android:hint="@string/main_search_hint"
             app:startIconDrawable="@android:drawable/ic_menu_search"
-            app:startIconTint="#64748B"
+            app:startIconTint="@color/text_secondary"
             app:boxBackgroundColor="@android:color/white"
-            app:boxStrokeColor="#0284C7"
-            app:hintTextColor="#0284C7"
+            app:boxStrokeColor="@color/brand_accent"
+            app:hintTextColor="@color/brand_accent"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -198,7 +199,7 @@
                 android:inputType="text"
                 android:imeOptions="actionSearch"
                 android:maxLines="1"
-                android:textColor="#1E293B"/>
+                android:textColor="@color/text_primary"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- FILTER CHIPS -->
@@ -222,7 +223,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipAll"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checkable="true"
@@ -231,7 +232,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipIncome"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checkable="true"
@@ -239,7 +240,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipExpense"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checkable="true"
@@ -267,13 +268,13 @@
                 android:text="@string/main_history"
                 android:textSize="17sp"
                 android:textStyle="bold"
-                android:textColor="#424242"/>
+                android:textColor="@color/text_primary"/>
 
             <TextView
                 android:id="@+id/tvHistoryCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#757575"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp"/>
         </LinearLayout>
 
@@ -300,7 +301,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:text="@string/main_empty"
-                android:textColor="#9E9E9E"
+                android:textColor="@color/text_muted"
                 android:textSize="14sp"
                 android:visibility="gone"/>
 
@@ -309,7 +310,7 @@
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:layout_gravity="center"
-                android:indeterminateTint="#0284C7"
+                android:indeterminateTint="@color/brand_accent"
                 android:visibility="gone"/>
         </FrameLayout>
 
@@ -323,7 +324,7 @@
         android:layout_height="0dp"
         android:orientation="vertical"
         android:visibility="gone"
-        android:background="#F5F7FA"
+        android:background="@color/surface"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintStart_toStartOf="parent"
@@ -346,7 +347,7 @@
             android:layout_marginBottom="8dp"
             android:text="@string/main_history"
             android:textStyle="bold"
-            android:textColor="#424242"
+            android:textColor="@color/text_primary"
             android:textSize="15sp"/>
 
         <FrameLayout
@@ -367,7 +368,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:text="@string/main_empty_calendar"
-                android:textColor="#9E9E9E"
+                android:textColor="@color/text_muted"
                 android:textSize="14sp"
                 android:visibility="gone"/>
         </FrameLayout>
@@ -382,7 +383,7 @@
         android:orientation="vertical"
         android:padding="16dp"
         android:visibility="gone"
-        android:background="#F5F7FA"
+        android:background="@color/surface"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintStart_toStartOf="parent"
@@ -394,7 +395,7 @@
             android:text="@string/main_report_title"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="#1A237E"
+            android:textColor="@color/brand_primary"
             android:layout_marginBottom="12dp"/>
 
         <com.google.android.material.button.MaterialButtonToggleGroup
@@ -427,7 +428,7 @@
             android:id="@+id/tvReportTotal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#424242"
+            android:textColor="@color/text_primary"
             android:textSize="14sp"
             android:layout_marginBottom="4dp"/>
 
@@ -447,7 +448,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:text="@string/main_report_empty"
-                android:textColor="#9E9E9E"
+                android:textColor="@color/text_muted"
                 android:textSize="14sp"
                 android:visibility="gone"/>
         </FrameLayout>
@@ -463,8 +464,8 @@
         android:background="@android:color/white"
         android:minHeight="60dp"
         app:elevation="12dp"
-        app:itemIconTint="#1A237E"
-        app:itemTextColor="#1A237E"
+        app:itemIconTint="@color/brand_primary"
+        app:itemTextColor="@color/brand_primary"
         app:itemIconSize="22dp"
         app:itemPaddingTop="2dp"
         app:itemPaddingBottom="2dp"

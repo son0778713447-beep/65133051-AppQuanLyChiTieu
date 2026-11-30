@@ -12,18 +12,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/main_budget_dialog_message"
-        android:textColor="#64748B"
+        android:textColor="@color/text_secondary"
         android:textSize="14sp"
         android:layout_marginBottom="16dp"/>
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilBudget"
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="VND"
-        app:boxStrokeColor="#0284C7"
-        app:hintTextColor="#0284C7"
+        android:hint="@string/add_currency_hint"
+        app:boxStrokeColor="@color/brand_accent"
+        app:hintTextColor="@color/brand_accent"
         app:boxCornerRadiusTopStart="12dp"
         app:boxCornerRadiusTopEnd="12dp"
         app:boxCornerRadiusBottomStart="12dp"
@@ -34,6 +34,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="numberDecimal"
-            android:textColor="#1E293B"/>
+            android:textColor="@color/text_primary"/>
     </com.google.android.material.textfield.TextInputLayout>
 </LinearLayout>

@@ -2,7 +2,6 @@ package nts.cntt2.quanlychitieu;
 
 import android.content.Intent;
 import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -14,6 +13,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -44,16 +44,18 @@ import java.util.Map;
 
 public class MainActivity extends AppCompatActivity implements TransactionAdapter.Listener {
 
-    private static final int[] CHART_COLORS = {
-            Color.parseColor("#0284C7"),
-            Color.parseColor("#F59E0B"),
-            Color.parseColor("#10B981"),
-            Color.parseColor("#EF4444"),
-            Color.parseColor("#8B5CF6"),
-            Color.parseColor("#EC4899"),
-            Color.parseColor("#14B8A6"),
-            Color.parseColor("#64748B")
+    private static final int[] CHART_COLOR_RES = {
+            R.color.chart_1,
+            R.color.chart_2,
+            R.color.chart_3,
+            R.color.chart_4,
+            R.color.chart_5,
+            R.color.chart_6,
+            R.color.chart_7,
+            R.color.chart_8
     };
+
+    private int[] chartColors = new int[0];
 
     private MainViewModel viewModel;
     private TransactionAdapter adapter;
@@ -149,6 +151,11 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
         );
         tvBudgetDisplay.setOnClickListener(view -> showBudgetDialog());
         cardWallet.setOnClickListener(view -> showBudgetDialog());
+
+        chartColors = new int[CHART_COLOR_RES.length];
+        for (int index = 0; index < CHART_COLOR_RES.length; index++) {
+            chartColors[index] = ContextCompat.getColor(this, CHART_COLOR_RES[index]);
+        }
     }
 
     private void setupLists() {
@@ -312,7 +319,7 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
             pbBudget.setProgress(0);
             tvBudgetDisplay.setText(R.string.main_budget_unset);
             tvBudgetStatus.setText(R.string.main_budget_unset);
-            applyBudgetColors("#2E7D32", "#DEFF9A");
+            applyBudgetColors(R.color.wallet_green, R.color.budget_progress);
             return;
         }
 
@@ -326,18 +333,20 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
             tvBudgetStatus.setText(
                     getString(R.string.main_budget_over, MoneyUtils.formatVnd(-summary.remaining))
             );
-            applyBudgetColors("#C62828", "#FFCDD2");
+            applyBudgetColors(R.color.wallet_red, R.color.wallet_expense_text);
         } else {
             tvBudgetStatus.setText(
                     getString(R.string.main_budget_left, MoneyUtils.formatVnd(summary.remaining))
             );
-            applyBudgetColors("#2E7D32", "#DEFF9A");
+            applyBudgetColors(R.color.wallet_green, R.color.budget_progress);
         }
     }
 
-    private void applyBudgetColors(String cardColor, String progressColor) {
-        cardWallet.setCardBackgroundColor(Color.parseColor(cardColor));
-        pbBudget.setProgressTintList(ColorStateList.valueOf(Color.parseColor(progressColor)));
+    private void applyBudgetColors(int cardColorRes, int progressColorRes) {
+        cardWallet.setCardBackgroundColor(ContextCompat.getColor(this, cardColorRes));
+        pbBudget.setProgressTintList(
+                ColorStateList.valueOf(ContextCompat.getColor(this, progressColorRes))
+        );
     }
 
     private void updateHistoryState(List<TransactionModel> transactions) {
@@ -377,9 +386,9 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
         }
 
         PieDataSet dataSet = new PieDataSet(entries, "");
-        dataSet.setColors(CHART_COLORS);
+        dataSet.setColors(chartColors);
         dataSet.setSliceSpace(2f);
-        dataSet.setValueTextColor(Color.WHITE);
+        dataSet.setValueTextColor(ContextCompat.getColor(this, R.color.white));
         dataSet.setValueTextSize(12f);
 
         PieData data = new PieData(dataSet);

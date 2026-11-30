@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="6dp"
@@ -29,13 +30,13 @@
             android:layout_height="42dp"
             app:cardCornerRadius="21dp"
             app:cardElevation="0dp"
-            app:cardBackgroundColor="#F0F4F8">
+            app:cardBackgroundColor="@color/icon_background">
 
             <TextView
                 android:id="@+id/tvItemIcon"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="💰"
+                tools:text="💰"
                 android:textSize="18sp"
                 android:layout_gravity="center"/>
         </androidx.cardview.widget.CardView>
@@ -52,10 +53,10 @@
                 android:id="@+id/tvItemCategory"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Danh mục"
+                tools:text="Danh mục"
                 android:textStyle="bold"
                 android:textSize="15sp"
-                android:textColor="#212121"
+                android:textColor="@color/text_primary"
                 android:maxLines="1"
                 android:ellipsize="end"/>
 
@@ -63,9 +64,9 @@
                 android:id="@+id/tvItemNote"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ghi chú kèm theo"
+                tools:text="Ghi chú kèm theo"
                 android:textSize="12sp"
-                android:textColor="#757575"
+                android:textColor="@color/text_secondary"
                 android:layout_marginTop="2dp"
                 android:maxLines="1"
                 android:ellipsize="end"/>
@@ -74,9 +75,9 @@
                 android:id="@+id/tvItemDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="30/11/2026 12:00"
+                tools:text="30/11/2026 12:00"
                 android:textSize="11sp"
-                android:textColor="#9E9E9E"
+                android:textColor="@color/text_muted"
                 android:layout_marginTop="2dp"/>
         </LinearLayout>
 
@@ -84,7 +85,7 @@
             android:id="@+id/tvItemAmount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="0 đ"
+            tools:text="0 đ"
             android:textStyle="bold"
             android:textSize="15sp"
             android:layout_gravity="center_vertical"/>

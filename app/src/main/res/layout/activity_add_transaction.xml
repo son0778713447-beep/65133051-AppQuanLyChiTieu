@@ -2,9 +2,10 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FA">
+    android:background="@color/surface">
 
     <ScrollView
         android:layout_width="0dp"
@@ -37,7 +38,7 @@
                     android:src="@android:drawable/ic_menu_close_clear_cancel"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/add_back"
-                    app:tint="#1A237E"/>
+                    app:tint="@color/brand_primary"/>
 
                 <TextView
                     android:id="@+id/tvFormTitle"
@@ -48,7 +49,7 @@
                     android:text="@string/add_title_new"
                     android:textSize="22sp"
                     android:textStyle="bold"
-                    android:textColor="#1A237E"/>
+                    android:textColor="@color/brand_primary"/>
             </LinearLayout>
 
             <RadioGroup
@@ -79,7 +80,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/add_amount"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 app:boxBackgroundColor="@android:color/white"
                 android:layout_marginBottom="16dp">
 
@@ -92,7 +93,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilCategory"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/add_category"
@@ -111,7 +112,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/add_note"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 app:boxBackgroundColor="@android:color/white"
                 android:layout_marginBottom="16dp">
 
@@ -135,10 +136,10 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginEnd="6dp"
-                    android:text="30/11/2026"
+                    tools:text="30/11/2026"
                     android:textAllCaps="false"
                     app:icon="@android:drawable/ic_menu_my_calendar"
-                    app:iconTint="#1A237E"
+                    app:iconTint="@color/brand_primary"
                     app:cornerRadius="12dp"/>
 
                 <com.google.android.material.button.MaterialButton
@@ -148,10 +149,10 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="6dp"
-                    android:text="12:00"
+                    tools:text="12:00"
                     android:textAllCaps="false"
                     app:icon="@android:drawable/ic_menu_recent_history"
-                    app:iconTint="#1A237E"
+                    app:iconTint="@color/brand_primary"
                     app:cornerRadius="12dp"/>
             </LinearLayout>
 
@@ -162,7 +163,7 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginBottom="10dp"
                 android:visibility="gone"
-                android:indeterminateTint="#1A237E"/>
+                android:indeterminateTint="@color/brand_primary"/>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSave"
@@ -172,7 +173,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold"
                 app:cornerRadius="12dp"
-                android:backgroundTint="#1A237E"
+                android:backgroundTint="@color/brand_primary"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"/>
 
@@ -185,8 +186,8 @@
         android:layout_height="wrap_content"
         android:background="@android:color/white"
         android:minHeight="60dp"
-        app:itemIconTint="#1A237E"
-        app:itemTextColor="#1A237E"
+        app:itemIconTint="@color/brand_primary"
+        app:itemTextColor="@color/brand_primary"
         app:itemIconSize="22dp"
         app:itemPaddingTop="2dp"
         app:itemPaddingBottom="2dp"

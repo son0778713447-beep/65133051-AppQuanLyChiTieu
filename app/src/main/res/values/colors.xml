@@ -2,4 +2,42 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Thương hiệu -->
+    <color name="brand_primary">#1A237E</color>
+    <color name="brand_primary_dark">#0D1359</color>
+    <color name="brand_accent">#0284C7</color>
+
+    <!-- Nền và chữ -->
+    <color name="surface">#F5F7FA</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_muted">#9E9E9E</color>
+    <color name="divider">#E2E8F0</color>
+    <color name="icon_background">#F0F4F8</color>
+
+    <!-- Thu / chi -->
+    <color name="income_green">#2E7D32</color>
+    <color name="expense_red">#C62828</color>
+    <color name="wallet_green">#2E7D32</color>
+    <color name="wallet_red">#B71C1C</color>
+    <color name="wallet_text_soft">#E0F2F1</color>
+    <color name="wallet_income_text">#C8E6C9</color>
+    <color name="wallet_expense_text">#FFCDD2</color>
+    <color name="wallet_overlay">#33FFFFFF</color>
+
+    <!-- Ngân sách -->
+    <color name="budget_progress">#DEFF9A</color>
+    <color name="budget_track">#4CAF50</color>
+
+    <!-- Biểu đồ -->
+    <color name="chart_1">#0284C7</color>
+    <color name="chart_2">#F59E0B</color>
+    <color name="chart_3">#10B981</color>
+    <color name="chart_4">#EF4444</color>
+    <color name="chart_5">#8B5CF6</color>
+    <color name="chart_6">#EC4899</color>
+    <color name="chart_7">#14B8A6</color>
+    <color name="chart_8">#64748B</color>
 </resources>

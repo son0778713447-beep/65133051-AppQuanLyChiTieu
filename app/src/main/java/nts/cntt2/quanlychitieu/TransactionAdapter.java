@@ -1,6 +1,5 @@
 package nts.cntt2.quanlychitieu;
 
-import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +7,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
@@ -95,7 +95,10 @@ public class TransactionAdapter extends ListAdapter<TransactionModel, Transactio
                 MoneyUtils.formatSignedVnd(Math.abs(transaction.getAmount()), income)
         );
         holder.tvItemAmount.setTextColor(
-                Color.parseColor(income ? "#2E7D32" : "#C62828")
+                ContextCompat.getColor(
+                        holder.itemView.getContext(),
+                        income ? R.color.income_green : R.color.expense_red
+                )
         );
         holder.tvItemIcon.setText(income ? "💰" : "💸");
 

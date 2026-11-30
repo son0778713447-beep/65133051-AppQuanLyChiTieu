@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">QuanLyChiTieu</string>
+    <string name="app_name">Quản Lý Chi Tiêu</string>
 
     <!-- Chung -->
     <string name="error_required">Không được để trống</string>
@@ -85,6 +85,7 @@
     <string name="add_expense">Chi tiêu</string>
     <string name="add_income">Thu nhập</string>
     <string name="add_amount">Số tiền (VND)</string>
+    <string name="add_currency_hint">VND</string>
     <string name="add_category">Chọn danh mục</string>
     <string name="add_note">Ghi chú thêm</string>
     <string name="add_save">Lưu giao dịch</string>
@@ -94,4 +95,10 @@
     <string name="add_category_required">Vui lòng chọn danh mục</string>
     <string name="add_pick_date">Chọn ngày</string>
     <string name="add_pick_time">Chọn giờ</string>
+
+    <!-- Điều hướng -->
+    <string name="nav_wallet">Ví</string>
+    <string name="nav_add">Thêm</string>
+    <string name="nav_calendar">Lịch</string>
+    <string name="nav_report">Báo cáo</string>
 </resources>
