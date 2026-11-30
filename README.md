@@ -29,6 +29,11 @@ chỉ chủ tài khoản mới đọc/ghi được dữ liệu của mình.
 | Báo cáo | <img src="docs/screenshots/report-light.png" width="220" alt="Báo cáo – giao diện sáng"> | <img src="docs/screenshots/report-dark.png" width="220" alt="Báo cáo – giao diện tối"> |
 | Cài đặt | <img src="docs/screenshots/settings-light.png" width="220" alt="Cài đặt – giao diện sáng"> | <img src="docs/screenshots/settings-dark.png" width="220" alt="Cài đặt – giao diện tối"> |
 
+## Video demo và báo cáo
+
+- Video demo ứng dụng: [YouTube](https://youtu.be/ED8yjYk9qbw)
+- Báo cáo đồ án: [Thiết kế và xây dựng ứng dụng quản lý chi tiêu (.docx)](https://github.com/user-attachments/files/28636040/Thi.t.k.va.xay.d.ng.ng.d.ng.qu.n.ly.chi.tieu.3.docx)
+
 ## Công nghệ
 
 | Thành phần | Lựa chọn |
