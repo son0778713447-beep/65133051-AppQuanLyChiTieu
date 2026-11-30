@@ -25,7 +25,7 @@ public class TransactionRepository {
 
     public ListenerRegistration observeTransactions(
             String uid,
-            RepositoryCallback<List<TransactionModel>> callback
+            RepositoryCallback<TransactionSnapshot> callback
     ) {
         return firestore.collection(COLLECTION)
                 .whereEqualTo("uid", uid)
@@ -36,7 +36,7 @@ public class TransactionRepository {
                         return;
                     }
                     if (snapshot == null) {
-                        callback.onSuccess(new ArrayList<>());
+                        callback.onSuccess(new TransactionSnapshot(new ArrayList<>(), true));
                         return;
                     }
                     List<TransactionModel> transactions = new ArrayList<>();
@@ -47,7 +47,10 @@ public class TransactionRepository {
                             transactions.add(transaction);
                         }
                     }
-                    callback.onSuccess(transactions);
+                    callback.onSuccess(new TransactionSnapshot(
+                            transactions,
+                            snapshot.getMetadata().isFromCache()
+                    ));
                 });
     }
 

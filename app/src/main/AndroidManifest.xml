@@ -34,6 +34,10 @@
         <activity
             android:name="nts.cntt2.quanlychitieu.RegisterActivity"
             android:exported="false" />
+
+        <activity
+            android:name="nts.cntt2.quanlychitieu.SettingsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

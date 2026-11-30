@@ -1,6 +1,8 @@
 package nts.cntt2.quanlychitieu.data.repository;
 
 import com.google.firebase.FirebaseNetworkException;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
@@ -20,10 +22,12 @@ public class UserRepository {
                         return;
                     }
                     UserModel user = toUser(snapshot, uid);
-                    if (user == null) {
-                        callback.onError("Không tìm thấy hồ sơ người dùng.");
-                    } else {
+                    if (user != null) {
                         callback.onSuccess(user);
+                    } else if (snapshot != null && !snapshot.exists()) {
+                        createMissingProfile(uid, callback);
+                    } else {
+                        callback.onError("Không tìm thấy hồ sơ người dùng.");
                     }
                 });
     }
@@ -68,6 +72,27 @@ public class UserRepository {
             user.setUid(uid);
         }
         return user;
+    }
+
+    /**
+     * Tài khoản cũ có thể chưa có document hồ sơ; tự tạo để app không bị kẹt.
+     */
+    private void createMissingProfile(String uid, RepositoryCallback<UserModel> callback) {
+        FirebaseUser authUser = FirebaseAuth.getInstance().getCurrentUser();
+        String email = authUser != null && authUser.getEmail() != null
+                ? authUser.getEmail()
+                : "";
+        UserModel profile = new UserModel(
+                uid,
+                email,
+                0d,
+                AuthRepository.DEFAULT_MONTHLY_BUDGET
+        );
+        firestore.collection("users")
+                .document(uid)
+                .set(profile)
+                .addOnSuccessListener(unused -> callback.onSuccess(profile))
+                .addOnFailureListener(exception -> callback.onError(mapError(exception)));
     }
 
     private String mapError(Exception exception) {

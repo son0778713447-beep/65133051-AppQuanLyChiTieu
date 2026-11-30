@@ -1,259 +1,498 @@
 package nts.cntt2.quanlychitieu;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.text.InputType;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
-import android.widget.CalendarView;
-import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.annotation.NonNull;
+
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.github.mikephil.charting.charts.PieChart;
+import com.github.mikephil.charting.data.PieData;
+import com.github.mikephil.charting.data.PieDataSet;
+import com.github.mikephil.charting.data.PieEntry;
+import com.github.mikephil.charting.formatter.PercentFormatter;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+
 import nts.cntt2.quanlychitieu.data.model.TransactionModel;
 import nts.cntt2.quanlychitieu.data.model.UserModel;
+import nts.cntt2.quanlychitieu.util.BudgetSummary;
+import nts.cntt2.quanlychitieu.util.DateUtils;
+import nts.cntt2.quanlychitieu.util.MoneyUtils;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
-public class MainActivity extends AppCompatActivity {
-    private TextView tvBalance, tvBudgetStatus, tvBudgetDisplay;
-    private RecyclerView rvTransactions;
+public class MainActivity extends AppCompatActivity implements TransactionAdapter.Listener {
+
+    private static final int[] CHART_COLORS = {
+            Color.parseColor("#0284C7"),
+            Color.parseColor("#F59E0B"),
+            Color.parseColor("#10B981"),
+            Color.parseColor("#EF4444"),
+            Color.parseColor("#8B5CF6"),
+            Color.parseColor("#EC4899"),
+            Color.parseColor("#14B8A6"),
+            Color.parseColor("#64748B")
+    };
+
+    private MainViewModel viewModel;
+    private TransactionAdapter adapter;
+    private TransactionAdapter calendarAdapter;
+
+    private TextView tvUserEmail;
+    private TextView tvBalance;
+    private TextView tvMonthlyIncome;
+    private TextView tvMonthlyExpense;
+    private TextView tvBudgetDisplay;
+    private TextView tvBudgetStatus;
+    private TextView tvHistoryCount;
+    private TextView tvEmptyHistory;
+    private TextView tvSelectedDateTitle;
+    private TextView tvEmptyCalendar;
+    private TextView tvReportTotal;
+    private TextView tvReportEmpty;
+
     private CardView cardWallet;
     private ProgressBar pbBudget;
-
-    private LinearLayout lnMainContent, layoutCalendarView, layoutReportView;
-    private BottomNavigationView bottomNavigation;
-
-    private TransactionViewModel transactionViewModel;
-    private TransactionAdapter adapter;
-    private FirebaseFirestore db;
-    private String uid;
-
-    // Các thành phần View của tính năng Lịch
-    private CalendarView calendarView;
+    private ProgressBar progressMain;
+    private RecyclerView rvTransactions;
     private RecyclerView rvCalendarTransactions;
-    private TransactionAdapter calendarAdapter;
-    private TextView tvSelectedDateTitle;
+    private android.widget.CalendarView calendarView;
+    private PieChart pieChart;
+
+    private View lnMainContent;
+    private View layoutCalendarView;
+    private View layoutReportView;
+    private BottomNavigationView bottomNavigation;
+    private TextInputEditText etSearch;
+    private ChipGroup chipGroupType;
+    private MaterialButtonToggleGroup toggleReport;
+
+    private double currentBudget;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        viewModel = new ViewModelProvider(this).get(MainViewModel.class);
 
+        if (!viewModel.isLoggedIn()) {
+            openLogin();
+            return;
+        }
+
+        setContentView(R.layout.activity_main);
+        bindViews();
+        setupLists();
+        setupSearchAndFilters();
+        setupCalendar();
+        setupReport();
+        setupBottomNavigation();
+        observeViewModel();
+
+        tvUserEmail.setText(viewModel.getCurrentEmail());
+        updateCalendarTitle(viewModel.getSelectedDate());
+        viewModel.start();
+    }
+
+    private void bindViews() {
+        tvUserEmail = findViewById(R.id.tvUserEmail);
         tvBalance = findViewById(R.id.tvBalance);
-        tvBudgetStatus = findViewById(R.id.tvBudgetStatus);
+        tvMonthlyIncome = findViewById(R.id.tvMonthlyIncome);
+        tvMonthlyExpense = findViewById(R.id.tvMonthlyExpense);
         tvBudgetDisplay = findViewById(R.id.tvBudgetDisplay);
-        rvTransactions = findViewById(R.id.rvTransactions);
+        tvBudgetStatus = findViewById(R.id.tvBudgetStatus);
+        tvHistoryCount = findViewById(R.id.tvHistoryCount);
+        tvEmptyHistory = findViewById(R.id.tvEmptyHistory);
+        tvSelectedDateTitle = findViewById(R.id.tvSelectedDateTitle);
+        tvEmptyCalendar = findViewById(R.id.tvEmptyCalendar);
+        tvReportTotal = findViewById(R.id.tvReportTotal);
+        tvReportEmpty = findViewById(R.id.tvReportEmpty);
+
         cardWallet = findViewById(R.id.cardWallet);
         pbBudget = findViewById(R.id.pbBudget);
+        progressMain = findViewById(R.id.progressMain);
+        rvTransactions = findViewById(R.id.rvTransactions);
+        rvCalendarTransactions = findViewById(R.id.rvCalendarTransactions);
+        calendarView = findViewById(R.id.calendarView);
+        pieChart = findViewById(R.id.pieChart);
 
         lnMainContent = findViewById(R.id.lnMainContent);
         layoutCalendarView = findViewById(R.id.layoutCalendarView);
         layoutReportView = findViewById(R.id.layoutReportView);
         bottomNavigation = findViewById(R.id.bottomNavigation);
+        etSearch = findViewById(R.id.etSearch);
+        chipGroupType = findViewById(R.id.chipGroupType);
+        toggleReport = findViewById(R.id.toggleReport);
 
-        // Ánh xạ các View của màn hình Lịch từ XML
-        calendarView = findViewById(R.id.calendarView);
-        rvCalendarTransactions = findViewById(R.id.rvCalendarTransactions);
-        tvSelectedDateTitle = findViewById(R.id.tvSelectedDateTitle);
+        findViewById(R.id.btnSettings).setOnClickListener(
+                view -> startActivity(new Intent(this, SettingsActivity.class))
+        );
+        tvBudgetDisplay.setOnClickListener(view -> showBudgetDialog());
+        cardWallet.setOnClickListener(view -> showBudgetDialog());
+    }
 
-        // Khởi tạo RecyclerView và Adapter riêng cho màn hình Lịch
-        rvCalendarTransactions.setLayoutManager(new LinearLayoutManager(this));
-        calendarAdapter = new TransactionAdapter();
-        rvCalendarTransactions.setAdapter(calendarAdapter);
-
+    private void setupLists() {
+        adapter = new TransactionAdapter(this);
         rvTransactions.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new TransactionAdapter();
         rvTransactions.setAdapter(adapter);
 
-        db = FirebaseFirestore.getInstance();
-        uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        calendarAdapter = new TransactionAdapter(this);
+        rvCalendarTransactions.setLayoutManager(new LinearLayoutManager(this));
+        rvCalendarTransactions.setAdapter(calendarAdapter);
+    }
 
-        transactionViewModel = new ViewModelProvider(this).get(TransactionViewModel.class);
+    private void setupSearchAndFilters() {
+        etSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence text, int start, int count, int after) {
+            }
 
-        db.collection("users").document(uid).addSnapshotListener((snapshot, e) -> {
-            if (snapshot != null && snapshot.exists()) {
-                UserModel user = snapshot.toObject(UserModel.class);
-                if (user != null) {
-                    double currentBalance = user.getTotalBalance();
-                    double budget = user.getMonthlyBudget();
+            @Override
+            public void onTextChanged(CharSequence text, int start, int before, int count) {
+            }
 
-                    tvBalance.setText(String.format("%,.0f", currentBalance) + " VND");
-                    tvBudgetDisplay.setText("Hạn mức tháng: " + String.format("%,.0f", budget) + " VND (Bấm để sửa)");
-
-                    transactionViewModel.getTransactionList().observe(this, transactions -> {
-                        if (transactions != null && budget > 0) {
-                            double totalSpent = 0;
-                            for (TransactionModel trans : transactions) {
-                                if ("EXPENSE".equals(trans.getType())) {
-                                    totalSpent += trans.getAmount();
-                                }
-                            }
-
-                            int percent = (int) ((totalSpent / budget) * 100);
-                            pbBudget.setProgress(Math.min(percent, 100));
-
-                            if (percent >= 100) {
-                                double overSpent = totalSpent - budget;
-                                tvBudgetStatus.setText("⚠️ Bạn đã tiêu quá hạn mức " + String.format("%,.0f", overSpent) + " VND rồi!");
-                                pbBudget.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.RED));
-                                cardWallet.setCardBackgroundColor(Color.parseColor("#D32F2F"));
-                            } else {
-                                double remainingBudget = budget - totalSpent;
-                                tvBudgetStatus.setText("☘️ Bạn còn " + String.format("%,.0f", remainingBudget) + " VND có thể chi tiêu.");
-                                pbBudget.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#DEFF9A")));
-                                cardWallet.setCardBackgroundColor(Color.parseColor("#2E7D32"));
-                            }
-                        } else if (budget <= 0) {
-                            pbBudget.setProgress(0);
-                            tvBudgetStatus.setText("Chưa thiết lập hạn mức chi tiêu tháng.");
-                            cardWallet.setCardBackgroundColor(Color.parseColor("#2E7D32"));
-                        }
-                    });
-                }
+            @Override
+            public void afterTextChanged(Editable editable) {
+                viewModel.setSearchQuery(editable.toString());
             }
         });
 
-        tvBudgetDisplay.setOnClickListener(v -> {
-            EditText etLimit = new EditText(this);
-            etLimit.setInputType(InputType.TYPE_CLASS_NUMBER);
-            etLimit.setHint("Ví dụ: 3000000");
-
-            new AlertDialog.Builder(this)
-                    .setTitle("Cài đặt hạn mức tháng")
-                    .setMessage("Nhập số tiền tối đa bạn muốn giới hạn:")
-                    .setView(etLimit)
-                    .setPositiveButton("Lưu hạn mức", (dialog, which) -> {
-                        String value = etLimit.getText().toString().trim();
-                        if (!value.isEmpty()) {
-                            double newBudget = Double.parseDouble(value);
-                            db.collection("users").document(uid).update("monthlyBudget", newBudget)
-                                    .addOnSuccessListener(aVoid -> Toast.makeText(MainActivity.this, "Cập nhật thành công!", Toast.LENGTH_SHORT).show());
-                        }
-                    })
-                    .setNegativeButton("Hủy bỏ", null)
-                    .show();
-        });
-
-        transactionViewModel.getTransactionList().observe(this, transactions -> {
-            if (transactions != null) {
-                adapter.setTransactions(transactions);
+        chipGroupType.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.isEmpty()) {
+                return;
+            }
+            int checkedId = checkedIds.get(0);
+            if (checkedId == R.id.chipIncome) {
+                viewModel.setTypeFilter("INCOME");
+            } else if (checkedId == R.id.chipExpense) {
+                viewModel.setTypeFilter("EXPENSE");
+            } else {
+                viewModel.setTypeFilter("ALL");
             }
         });
+    }
 
-        transactionViewModel.listenToTransactions();
-
-        // Xử lý sự kiện click chọn ngày trên Lịch để lọc dữ liệu
+    private void setupCalendar() {
         calendarView.setOnDateChangeListener((view, year, month, dayOfMonth) -> {
             Calendar calendar = Calendar.getInstance();
-            calendar.set(year, month, dayOfMonth);
-            loadTransactionsByDate(calendar.getTimeInMillis());
+            calendar.set(year, month, dayOfMonth, 0, 0, 0);
+            calendar.set(Calendar.MILLISECOND, 0);
+            long millis = calendar.getTimeInMillis();
+            viewModel.selectDate(millis);
+            updateCalendarTitle(millis);
         });
+    }
 
-        if (getIntent().hasExtra("open_calendar")) {
-            lnMainContent.setVisibility(View.GONE);
-            layoutCalendarView.setVisibility(View.VISIBLE);
-            layoutReportView.setVisibility(View.GONE);
-            bottomNavigation.setSelectedItemId(R.id.nav_calendar);
-            loadTransactionsByDate(calendarView.getDate());
-        }
-        else if (getIntent().hasExtra("open_report")) {
-            lnMainContent.setVisibility(View.GONE);
-            layoutCalendarView.setVisibility(View.GONE);
-            layoutReportView.setVisibility(View.VISIBLE);
-            bottomNavigation.setSelectedItemId(R.id.nav_report);
-        }
-        else {
-            showMainWalletView();
-        }
+    private void setupReport() {
+        toggleReport.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            if (!isChecked) {
+                return;
+            }
+            viewModel.setReportType(
+                    checkedId == R.id.btnReportIncome ? "INCOME" : "EXPENSE"
+            );
+        });
+    }
 
+    private void setupBottomNavigation() {
         bottomNavigation.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
-
-            if (id == R.id.nav_home) {
-                showMainWalletView();
-                return true;
-            } else if (id == R.id.nav_add) {
-                Intent intent = new Intent(MainActivity.this, AddTransactionActivity.class);
-                startActivity(intent);
+            if (id == R.id.nav_add) {
+                startActivity(new Intent(this, AddTransactionActivity.class));
                 return false;
-            } else if (id == R.id.nav_calendar) {
-                lnMainContent.setVisibility(View.GONE);
-                layoutCalendarView.setVisibility(View.VISIBLE);
-                layoutReportView.setVisibility(View.GONE);
-                loadTransactionsByDate(calendarView.getDate());
-                return true;
-            } else if (id == R.id.nav_report) {
-                lnMainContent.setVisibility(View.GONE);
-                layoutCalendarView.setVisibility(View.GONE);
-                layoutReportView.setVisibility(View.VISIBLE);
-                return true;
             }
-            return false;
+            if (id == R.id.nav_calendar) {
+                showTab(R.id.nav_calendar);
+            } else if (id == R.id.nav_report) {
+                showTab(R.id.nav_report);
+            } else {
+                showTab(R.id.nav_home);
+            }
+            return true;
+        });
+
+        if (getIntent().getBooleanExtra("open_calendar", false)) {
+            bottomNavigation.setSelectedItemId(R.id.nav_calendar);
+        } else if (getIntent().getBooleanExtra("open_report", false)) {
+            bottomNavigation.setSelectedItemId(R.id.nav_report);
+        } else {
+            showTab(R.id.nav_home);
+        }
+    }
+
+    private void showTab(int itemId) {
+        lnMainContent.setVisibility(itemId == R.id.nav_home ? View.VISIBLE : View.GONE);
+        layoutCalendarView.setVisibility(itemId == R.id.nav_calendar ? View.VISIBLE : View.GONE);
+        layoutReportView.setVisibility(itemId == R.id.nav_report ? View.VISIBLE : View.GONE);
+
+        if (itemId == R.id.nav_calendar) {
+            updateCalendarTitle(viewModel.getSelectedDate());
+        }
+    }
+
+    private void observeViewModel() {
+        viewModel.getUser().observe(this, user -> {
+            if (user != null && user.getEmail() != null && !user.getEmail().isEmpty()) {
+                tvUserEmail.setText(user.getEmail());
+            }
+        });
+
+        viewModel.getBudgetSummary().observe(this, this::renderBudget);
+
+        viewModel.getVisibleTransactions().observe(this, transactions -> {
+            adapter.submitList(transactions);
+            updateHistoryState(transactions);
+        });
+
+        viewModel.getCalendarTransactions().observe(this, transactions -> {
+            calendarAdapter.submitList(transactions);
+            boolean empty = transactions == null || transactions.isEmpty();
+            tvEmptyCalendar.setVisibility(empty ? View.VISIBLE : View.GONE);
+        });
+
+        viewModel.getCategoryTotals().observe(this, this::renderChart);
+
+        viewModel.getLoading().observe(this, loading -> {
+            boolean busy = Boolean.TRUE.equals(loading);
+            progressMain.setVisibility(busy ? View.VISIBLE : View.GONE);
+            if (busy) {
+                tvEmptyHistory.setVisibility(View.GONE);
+            } else {
+                updateHistoryState(adapter.getCurrentList());
+            }
+        });
+
+        viewModel.getErrorMessage().observe(this, message -> {
+            if (message == null) {
+                return;
+            }
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            viewModel.clearError();
+            if (getString(R.string.session_expired).equals(message)) {
+                openLogin();
+            }
         });
     }
 
-    // ĐÃ CHỈNH SỬA: Lọc dữ liệu chuẩn theo kiểu dữ liệu Firebase Timestamp của Sơn
-    private void loadTransactionsByDate(long dateInMills) {
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
-        String selectedDateStr = sdf.format(new Date(dateInMills));
+    private void renderBudget(BudgetSummary summary) {
+        if (summary == null) {
+            return;
+        }
+        currentBudget = summary.monthlyBudget;
 
-        if (tvSelectedDateTitle != null) {
-            tvSelectedDateTitle.setText("Giao dịch ngày " + selectedDateStr);
+        tvBalance.setText(MoneyUtils.formatVnd(summary.totalBalance));
+        tvMonthlyIncome.setText(
+                getString(R.string.main_income, MoneyUtils.formatVnd(summary.monthlyIncome))
+        );
+        tvMonthlyExpense.setText(
+                getString(R.string.main_expense, MoneyUtils.formatVnd(summary.monthlyExpense))
+        );
+
+        if (summary.monthlyBudget <= 0) {
+            pbBudget.setProgress(0);
+            tvBudgetDisplay.setText(R.string.main_budget_unset);
+            tvBudgetStatus.setText(R.string.main_budget_unset);
+            applyBudgetColors("#2E7D32", "#DEFF9A");
+            return;
         }
 
-        transactionViewModel.getTransactionList().observe(this, allTransactions -> {
-            if (allTransactions != null) {
-                List<TransactionModel> filteredList = new ArrayList<>();
-                for (TransactionModel trans : allTransactions) {
-                    // SỬA CHUẨN: Kiểm tra tránh crash nếu trường timestamp trên Firestore bị null,
-                    // chuyển đổi mượt mà từ Firebase Timestamp sang đối tượng Date Java thông qua hàm .toDate()
-                    if (trans.getTimestamp() != null) {
-                        String transDateStr = sdf.format(trans.getTimestamp().toDate());
-                        if (selectedDateStr.equals(transDateStr)) {
-                            filteredList.add(trans);
-                        }
-                    }
-                }
-                calendarAdapter.setTransactions(filteredList);
-            }
-        });
+        int percent = (int) Math.round(summary.percentUsed);
+        pbBudget.setProgress(Math.max(0, Math.min(100, percent)));
+        tvBudgetDisplay.setText(
+                getString(R.string.main_budget_label, MoneyUtils.formatVnd(summary.monthlyBudget))
+        );
+
+        if (summary.remaining < 0) {
+            tvBudgetStatus.setText(
+                    getString(R.string.main_budget_over, MoneyUtils.formatVnd(-summary.remaining))
+            );
+            applyBudgetColors("#C62828", "#FFCDD2");
+        } else {
+            tvBudgetStatus.setText(
+                    getString(R.string.main_budget_left, MoneyUtils.formatVnd(summary.remaining))
+            );
+            applyBudgetColors("#2E7D32", "#DEFF9A");
+        }
     }
 
-    private void showMainWalletView() {
-        if (lnMainContent != null) lnMainContent.setVisibility(View.VISIBLE);
-        if (layoutCalendarView != null) layoutCalendarView.setVisibility(View.GONE);
-        if (layoutReportView != null) layoutReportView.setVisibility(View.GONE);
+    private void applyBudgetColors(String cardColor, String progressColor) {
+        cardWallet.setCardBackgroundColor(Color.parseColor(cardColor));
+        pbBudget.setProgressTintList(ColorStateList.valueOf(Color.parseColor(progressColor)));
+    }
+
+    private void updateHistoryState(List<TransactionModel> transactions) {
+        int count = transactions == null ? 0 : transactions.size();
+        tvHistoryCount.setText(getString(R.string.main_transaction_count, count));
+        boolean empty = count == 0 && !Boolean.TRUE.equals(viewModel.getLoading().getValue());
+        tvEmptyHistory.setVisibility(empty ? View.VISIBLE : View.GONE);
+    }
+
+    private void updateCalendarTitle(long millis) {
+        tvSelectedDateTitle.setText(
+                getString(R.string.main_calendar_title, DateUtils.formatDate(millis))
+        );
+    }
+
+    private void renderChart(Map<String, Double> totals) {
+        if (totals == null || totals.isEmpty()) {
+            pieChart.clear();
+            pieChart.setVisibility(View.INVISIBLE);
+            tvReportEmpty.setVisibility(View.VISIBLE);
+            tvReportTotal.setText(
+                    getString(
+                            R.string.main_report_total,
+                            reportTypeLabel().toLowerCase(Locale.getDefault()),
+                            MoneyUtils.formatVnd(0)
+                    )
+            );
+            return;
+        }
+
+        List<PieEntry> entries = new ArrayList<>();
+        double total = 0d;
+        for (Map.Entry<String, Double> entry : totals.entrySet()) {
+            float value = entry.getValue() == null ? 0f : entry.getValue().floatValue();
+            entries.add(new PieEntry(value, entry.getKey()));
+            total += value;
+        }
+
+        PieDataSet dataSet = new PieDataSet(entries, "");
+        dataSet.setColors(CHART_COLORS);
+        dataSet.setSliceSpace(2f);
+        dataSet.setValueTextColor(Color.WHITE);
+        dataSet.setValueTextSize(12f);
+
+        PieData data = new PieData(dataSet);
+        data.setValueFormatter(new PercentFormatter(pieChart));
+
+        pieChart.setUsePercentValues(true);
+        pieChart.setData(data);
+        pieChart.getDescription().setEnabled(false);
+        pieChart.setDrawEntryLabels(false);
+        pieChart.setHoleRadius(42f);
+        pieChart.setTransparentCircleRadius(46f);
+        pieChart.setCenterText(MoneyUtils.formatVnd(total));
+        pieChart.setCenterTextSize(14f);
+        pieChart.getLegend().setWordWrapEnabled(true);
+        pieChart.setVisibility(View.VISIBLE);
+        tvReportEmpty.setVisibility(View.GONE);
+        pieChart.animateY(400);
+        pieChart.invalidate();
+
+        tvReportTotal.setText(
+                getString(
+                        R.string.main_report_total,
+                        reportTypeLabel().toLowerCase(Locale.getDefault()),
+                        MoneyUtils.formatVnd(total)
+                )
+        );
+    }
+
+    private String reportTypeLabel() {
+        return "INCOME".equals(viewModel.getReportType())
+                ? getString(R.string.main_report_income)
+                : getString(R.string.main_report_expense);
+    }
+
+    private void showBudgetDialog() {
+        View content = getLayoutInflater().inflate(R.layout.dialog_budget, null);
+        TextInputLayout tilBudget = content.findViewById(R.id.tilBudget);
+        TextInputEditText etBudget = content.findViewById(R.id.etBudget);
+        if (currentBudget > 0) {
+            etBudget.setText(String.format(Locale.US, "%.0f", currentBudget));
+            etBudget.setSelection(etBudget.getText().length());
+        }
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.main_budget_dialog_title)
+                .setView(content)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok, null)
+                .create();
+
+        dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(view -> {
+                    try {
+                        double budget = MoneyUtils.parseAmount(
+                                etBudget.getText() == null ? "" : etBudget.getText().toString()
+                        );
+                        viewModel.setMonthlyBudget(budget);
+                        Toast.makeText(this, R.string.main_budget_saved, Toast.LENGTH_SHORT).show();
+                        dialog.dismiss();
+                    } catch (IllegalArgumentException exception) {
+                        tilBudget.setError(getString(R.string.main_budget_invalid));
+                    }
+                }));
+
+        dialog.show();
+    }
+
+    @Override
+    public void onTransactionClick(TransactionModel transaction) {
+        Intent intent = new Intent(this, AddTransactionActivity.class);
+        intent.putExtra("transaction_id", transaction.getTransactionId());
+        startActivity(intent);
+    }
+
+    @Override
+    public void onTransactionDelete(TransactionModel transaction) {
+        String category = transaction.getCategory();
+        if (category == null || category.trim().isEmpty()) {
+            category = getString(R.string.transaction_note_placeholder);
+        }
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.main_delete_title)
+                .setMessage(getString(R.string.main_delete_message, category))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(
+                        R.string.main_delete_confirm,
+                        (dialog, which) -> viewModel.deleteTransaction(transaction)
+                )
+                .show();
+    }
+
+    private void openLogin() {
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (transactionViewModel != null) {
-            transactionViewModel.listenToTransactions();
+        if (viewModel != null && viewModel.isLoggedIn()) {
+            viewModel.start();
+            viewModel.refresh();
         }
+    }
 
-        if (bottomNavigation != null) {
-            int currentTab = bottomNavigation.getSelectedItemId();
-            if (currentTab == R.id.nav_calendar) {
-                loadTransactionsByDate(calendarView.getDate());
-            }
+    @Override
+    protected void onDestroy() {
+        if (isFinishing() && viewModel != null) {
+            viewModel.stop();
         }
+        super.onDestroy();
     }
 }

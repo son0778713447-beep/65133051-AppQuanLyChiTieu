@@ -29,4 +29,48 @@
     <string name="auth_reset_message">Nhập email đã đăng ký. Chúng tôi sẽ gửi liên kết đặt lại mật khẩu.</string>
     <string name="auth_send">Gửi</string>
     <string name="auth_reset_sent">Đã gửi email đặt lại mật khẩu. Vui lòng kiểm tra hộp thư.</string>
+
+    <!-- Màn hình chính -->
+    <string name="main_greeting">Xin chào,</string>
+    <string name="main_settings">Cài đặt</string>
+    <string name="main_balance_label">TỔNG SỐ DƯ HIỆN TẠI</string>
+    <string name="main_budget_label">Hạn mức tháng: %1$s (Bấm để sửa)</string>
+    <string name="main_budget_unset">Chưa thiết lập hạn mức chi tiêu tháng.</string>
+    <string name="main_budget_over">⚠️ Đã vượt hạn mức %1$s</string>
+    <string name="main_budget_left">☘️ Còn %1$s có thể chi tiêu</string>
+    <string name="main_income">Thu: %1$s</string>
+    <string name="main_expense">Chi: %1$s</string>
+    <string name="main_search_hint">Tìm theo danh mục hoặc ghi chú</string>
+    <string name="main_filter_all">Tất cả</string>
+    <string name="main_filter_income">Khoản thu</string>
+    <string name="main_filter_expense">Khoản chi</string>
+    <string name="main_history">Lịch sử giao dịch</string>
+    <string name="main_transaction_count">%1$d giao dịch</string>
+    <string name="main_empty">Chưa có giao dịch nào</string>
+    <string name="main_empty_calendar">Không có giao dịch trong ngày này</string>
+    <string name="main_calendar_title">Giao dịch ngày %1$s</string>
+    <string name="main_report_title">Phân tích thu chi tháng này</string>
+    <string name="main_report_expense">Khoản chi</string>
+    <string name="main_report_income">Khoản thu</string>
+    <string name="main_report_empty">Chưa có dữ liệu để vẽ biểu đồ</string>
+    <string name="main_report_total">Tổng %1$s tháng này: %2$s</string>
+    <string name="main_delete_title">Xóa giao dịch?</string>
+    <string name="main_delete_message">Bạn có chắc muốn xóa \"%1$s\" không? Số dư sẽ được cập nhật lại.</string>
+    <string name="main_delete_confirm">Xóa</string>
+    <string name="main_budget_dialog_title">Cài đặt hạn mức tháng</string>
+    <string name="main_budget_dialog_message">Nhập số tiền tối đa bạn muốn chi tiêu trong tháng:</string>
+    <string name="main_budget_invalid">Số tiền không hợp lệ</string>
+    <string name="main_budget_saved">Đã cập nhật hạn mức</string>
+    <string name="session_expired">Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.</string>
+    <string name="transaction_note_placeholder">Không có ghi chú</string>
+
+    <!-- Cài đặt -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_back">Quay lại</string>
+    <string name="settings_account">TÀI KHOẢN</string>
+    <string name="settings_reset_password">Đặt lại mật khẩu</string>
+    <string name="settings_reset_confirm">Gửi email đặt lại mật khẩu tới %1$s?</string>
+    <string name="settings_logout">Đăng xuất</string>
+    <string name="settings_logout_confirm">Bạn có chắc muốn đăng xuất khỏi tài khoản này không?</string>
+    <string name="settings_version">Phiên bản %1$s</string>
 </resources>

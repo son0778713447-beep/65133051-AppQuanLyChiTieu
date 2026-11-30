@@ -12,15 +12,14 @@ import nts.cntt2.quanlychitieu.data.model.UserModel;
 import nts.cntt2.quanlychitieu.data.repository.AuthRepository;
 import nts.cntt2.quanlychitieu.data.repository.RepositoryCallback;
 import nts.cntt2.quanlychitieu.data.repository.TransactionRepository;
+import nts.cntt2.quanlychitieu.data.repository.TransactionSnapshot;
 import nts.cntt2.quanlychitieu.data.repository.UserRepository;
 import nts.cntt2.quanlychitieu.util.BudgetCalculator;
 import nts.cntt2.quanlychitieu.util.BudgetSummary;
-import nts.cntt2.quanlychitieu.util.DateUtils;
+import nts.cntt2.quanlychitieu.util.TransactionFilter;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 public class MainViewModel extends ViewModel {
@@ -83,13 +82,15 @@ public class MainViewModel extends ViewModel {
 
         transactionRegistration = transactionRepository.observeTransactions(
                 uid,
-                new RepositoryCallback<List<TransactionModel>>() {
+                new RepositoryCallback<TransactionSnapshot>() {
                     @Override
-                    public void onSuccess(List<TransactionModel> result) {
-                        allTransactions = result == null
+                    public void onSuccess(TransactionSnapshot snapshot) {
+                        allTransactions = snapshot.getTransactions() == null
                                 ? new ArrayList<>()
-                                : new ArrayList<>(result);
-                        transactionsLoaded = true;
+                                : new ArrayList<>(snapshot.getTransactions());
+                        if (!snapshot.isFromCache()) {
+                            transactionsLoaded = true;
+                        }
                         loading.postValue(false);
                         recompute();
                         reconcileBalanceIfReady();
@@ -148,6 +149,18 @@ public class MainViewModel extends ViewModel {
 
     public LiveData<String> getErrorMessage() {
         return errorMessage;
+    }
+
+    public boolean isLoggedIn() {
+        return authRepository.isLoggedIn();
+    }
+
+    public String getCurrentEmail() {
+        return authRepository.getCurrentEmail();
+    }
+
+    public List<TransactionModel> getAllTransactions() {
+        return new ArrayList<>(allTransactions);
     }
 
     public String getUid() {
@@ -222,6 +235,13 @@ public class MainViewModel extends ViewModel {
         errorMessage.setValue(null);
     }
 
+    /**
+     * Tính lại số liệu theo thời điểm hiện tại (ví dụ khi quay lại app qua tháng mới).
+     */
+    public void refresh() {
+        recompute();
+    }
+
     private void recompute() {
         long now = System.currentTimeMillis();
         double monthlyBudget = currentUser == null ? 0d : currentUser.getMonthlyBudget();
@@ -229,52 +249,15 @@ public class MainViewModel extends ViewModel {
         budgetSummary.postValue(
                 BudgetCalculator.calculate(allTransactions, monthlyBudget, now)
         );
-        visibleTransactions.postValue(filterVisible());
-        calendarTransactions.postValue(filterByDate(selectedDate));
+        visibleTransactions.postValue(
+                TransactionFilter.filter(allTransactions, searchQuery, typeFilter)
+        );
+        calendarTransactions.postValue(
+                TransactionFilter.byDate(allTransactions, selectedDate)
+        );
         categoryTotals.postValue(
                 BudgetCalculator.categoryTotals(allTransactions, reportType, now)
         );
-    }
-
-    private List<TransactionModel> filterVisible() {
-        String query = searchQuery.toLowerCase(Locale.getDefault());
-        boolean filterType = !"ALL".equals(typeFilter);
-        List<TransactionModel> result = new ArrayList<>();
-        for (TransactionModel transaction : allTransactions) {
-            if (filterType && !typeFilter.equals(transaction.getType())) {
-                continue;
-            }
-            if (!query.isEmpty()) {
-                String category = transaction.getCategory() == null
-                        ? ""
-                        : transaction.getCategory().toLowerCase(Locale.getDefault());
-                String note = transaction.getNote() == null
-                        ? ""
-                        : transaction.getNote().toLowerCase(Locale.getDefault());
-                if (!category.contains(query) && !note.contains(query)) {
-                    continue;
-                }
-            }
-            result.add(transaction);
-        }
-        return result;
-    }
-
-    private List<TransactionModel> filterByDate(long millis) {
-        List<TransactionModel> result = new ArrayList<>();
-        for (TransactionModel transaction : allTransactions) {
-            if (transaction.getTimestamp() != null
-                    && DateUtils.isSameDay(transaction.getTimestamp().toDate().getTime(), millis)) {
-                result.add(transaction);
-            }
-        }
-        Collections.sort(result, (left, right) -> {
-            if (left.getTimestamp() == null || right.getTimestamp() == null) {
-                return 0;
-            }
-            return right.getTimestamp().compareTo(left.getTimestamp());
-        });
-        return result;
     }
 
     private void reconcileBalanceIfReady() {
@@ -282,14 +265,8 @@ public class MainViewModel extends ViewModel {
             return;
         }
         balanceReconciled = true;
-        double balance = 0d;
-        for (TransactionModel transaction : allTransactions) {
-            if (transaction.getTimestamp() == null) {
-                continue;
-            }
-            double amount = Math.abs(transaction.getAmount());
-            balance += "INCOME".equals(transaction.getType()) ? amount : -amount;
-        }
+        double balance = BudgetCalculator.calculate(allTransactions, 0d, System.currentTimeMillis())
+                .totalBalance;
         if (Math.abs(balance - currentUser.getTotalBalance()) > 0.5) {
             userRepository.setTotalBalance(uid, balance, new RepositoryCallback<Void>() {
                 @Override
