@@ -109,6 +109,14 @@ hoặc dán nội dung `firestore.rules` vào **Firebase Console → Firestore �
 
 > Sau khi đổi quy tắc, kiểm tra lại rằng truy cập chưa đăng nhập trả về `403`.
 
+## Tải ứng dụng
+
+[Tải APK Quản Lý Chi Tiêu v1.0.0](https://github.com/son0778713447-beep/65133051-AppQuanLyChiTieu/releases/download/v1.0.0/QuanLyChiTieu-v1.0.0.apk)
+· [Ghi chú phát hành](https://github.com/son0778713447-beep/65133051-AppQuanLyChiTieu/releases/tag/v1.0.0)
+
+APK đã ký release, hỗ trợ Android 7.0+. SHA-256:
+`2AF74B25AD6CA652F5121D6CF3030F6607CDA9A67EFBA6752F82B2D95E5BFB3A`
+
 ## Cài đặt và chạy
 
 Yêu cầu: JDK 17+, Android SDK 36.
