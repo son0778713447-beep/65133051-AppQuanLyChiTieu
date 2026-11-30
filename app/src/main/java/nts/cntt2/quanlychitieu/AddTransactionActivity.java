@@ -5,10 +5,10 @@ import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.ProgressBar;
-import android.widget.RadioButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -17,6 +17,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -38,8 +39,7 @@ public class AddTransactionActivity extends AppCompatActivity {
     private TextInputEditText etAmount;
     private TextInputEditText etNote;
     private AutoCompleteTextView etCategory;
-    private RadioButton rbIncome;
-    private RadioButton rbExpense;
+    private MaterialButtonToggleGroup toggleType;
     private TextView tvFormTitle;
     private MaterialButton btnSave;
     private MaterialButton btnPickDate;
@@ -83,8 +83,7 @@ public class AddTransactionActivity extends AppCompatActivity {
         etAmount = findViewById(R.id.etAmount);
         etNote = findViewById(R.id.etNote);
         etCategory = findViewById(R.id.etCategory);
-        rbIncome = findViewById(R.id.rbIncome);
-        rbExpense = findViewById(R.id.rbExpense);
+        toggleType = findViewById(R.id.toggleType);
         tvFormTitle = findViewById(R.id.tvFormTitle);
         btnSave = findViewById(R.id.btnSave);
         btnPickDate = findViewById(R.id.btnPickDate);
@@ -103,6 +102,10 @@ public class AddTransactionActivity extends AppCompatActivity {
                 categories
         );
         etCategory.setAdapter(adapter);
+        etCategory.setOnClickListener(view -> {
+            hideKeyboard();
+            etCategory.showDropDown();
+        });
     }
 
     private void setupDateTimePickers() {
@@ -176,8 +179,7 @@ public class AddTransactionActivity extends AppCompatActivity {
 
     private void populate(TransactionModel transaction) {
         boolean income = "INCOME".equals(transaction.getType());
-        rbIncome.setChecked(income);
-        rbExpense.setChecked(!income);
+        toggleType.check(income ? R.id.btnTypeIncome : R.id.btnTypeExpense);
 
         etAmount.setText(String.format(Locale.US, "%.0f", Math.abs(transaction.getAmount())));
         etAmount.setSelection(etAmount.getText() == null ? 0 : etAmount.getText().length());
@@ -208,7 +210,9 @@ public class AddTransactionActivity extends AppCompatActivity {
             return;
         }
 
-        String type = rbIncome.isChecked() ? "INCOME" : "EXPENSE";
+        String type = toggleType.getCheckedButtonId() == R.id.btnTypeIncome
+                ? "INCOME"
+                : "EXPENSE";
         String note = ValidationUtils.normalizeNote(textOf(etNote));
 
         viewModel.save(
@@ -241,6 +245,18 @@ public class AddTransactionActivity extends AppCompatActivity {
             finish();
             return true;
         });
+    }
+
+    private void hideKeyboard() {
+        View focus = getCurrentFocus();
+        if (focus == null) {
+            return;
+        }
+        InputMethodManager inputMethodManager =
+                (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (inputMethodManager != null) {
+            inputMethodManager.hideSoftInputFromWindow(focus.getWindowToken(), 0);
+        }
     }
 
     private String textOf(TextInputEditText input) {

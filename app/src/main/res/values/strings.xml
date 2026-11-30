@@ -90,7 +90,8 @@
     <string name="add_back">Quay lại</string>
     <string name="add_expense">Chi tiêu</string>
     <string name="add_income">Thu nhập</string>
-    <string name="add_amount">Số tiền (VND)</string>
+    <string name="add_amount">Số tiền</string>
+    <string name="add_currency_symbol">₫</string>
     <string name="add_currency_hint">VND</string>
     <string name="add_category">Chọn danh mục</string>
     <string name="add_note">Ghi chú thêm</string>
