@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/surface">
 
-    <!-- ================= MAIN CONTENT ================= -->
+    <!-- ================= MAIN / WALLET ================= -->
 
     <LinearLayout
         android:id="@+id/lnMainContent"
@@ -15,24 +14,22 @@
         android:layout_height="0dp"
         android:orientation="vertical"
         android:visibility="visible"
-        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <!-- HEADER -->
+        app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
             android:id="@+id/llHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
+            android:background="@color/surface"
             android:gravity="center_vertical"
+            android:orientation="horizontal"
             android:paddingStart="20dp"
-            android:paddingTop="14dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="14dp"
-            android:background="@android:color/white">
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -44,94 +41,146 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/main_greeting"
-                    android:textSize="13sp"
-                    android:textColor="@color/text_secondary"/>
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tvUserEmail"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    tools:text="email@example.com"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/text_primary"
                     android:textSize="17sp"
                     android:textStyle="bold"
-                    android:textColor="@color/brand_primary"
-                    android:maxLines="1"
-                    android:ellipsize="end"/>
+                    tools:text="email@example.com" />
             </LinearLayout>
 
             <ImageButton
                 android:id="@+id/btnSettings"
                 android:layout_width="44dp"
                 android:layout_height="44dp"
-                android:src="@android:drawable/ic_menu_preferences"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:background="@drawable/bg_circle_button"
                 android:contentDescription="@string/main_settings"
-                app:tint="@color/brand_primary"/>
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="10dp"
+                android:src="@drawable/ic_settings"
+                app:tint="@color/brand_primary" />
         </LinearLayout>
 
-        <!-- CARD WALLET -->
-
-        <androidx.cardview.widget.CardView
+        <FrameLayout
             android:id="@+id/cardWallet"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="6dp"
             android:layout_marginEnd="20dp"
             android:layout_marginBottom="8dp"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="6dp"
-            app:cardBackgroundColor="@color/income_green">
+            android:background="@drawable/bg_wallet_gradient"
+            android:elevation="6dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="22dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/main_balance_label"
-                    android:textColor="@color/wallet_text_soft"
-                    android:textSize="12sp"
-                    android:letterSpacing="0.1"
-                    android:textStyle="bold"/>
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:letterSpacing="0.1"
+                        android:text="@string/main_balance_label"
+                        android:textColor="@color/wallet_text_soft"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:alpha="0.75"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_wallet"
+                        app:tint="@color/wallet_text_soft" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvBalance"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    tools:text="0 đ"
+                    android:layout_marginTop="8dp"
                     android:textColor="@android:color/white"
-                    android:textSize="28sp"
+                    android:textSize="32sp"
                     android:textStyle="bold"
-                    android:layout_marginTop="8dp"/>
+                    tools:text="0 đ" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="10dp">
+                    android:layout_marginTop="18dp"
+                    android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/tvMonthlyIncome"
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/main_income"
-                        android:textColor="@color/wallet_income_text"
-                        android:textSize="12sp"/>
+                        android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/tvMonthlyExpense"
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:letterSpacing="0.08"
+                            android:text="@string/main_income_label"
+                            android:textColor="@color/wallet_income_text"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvMonthlyIncome"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:maxLines="1"
+                            android:textColor="@color/wallet_income_text"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            tools:text="0 đ" />
+                    </LinearLayout>
+
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/main_expense"
-                        android:textColor="@color/wallet_expense_text"
-                        android:textSize="12sp"
-                        android:gravity="end"/>
+                        android:gravity="end"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:letterSpacing="0.08"
+                            android:text="@string/main_expense_label"
+                            android:textColor="@color/wallet_expense_text"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvMonthlyExpense"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:maxLines="1"
+                            android:textColor="@color/wallet_expense_text"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            tools:text="0 đ" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <ProgressBar
@@ -139,87 +188,80 @@
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent"
                     android:layout_height="8dp"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="18dp"
                     android:max="100"
                     android:progress="0"
-                    android:progressTint="@color/budget_progress"
-                    android:progressBackgroundTint="@color/budget_track"/>
+                    android:progressBackgroundTint="@color/budget_track"
+                    android:progressTint="@color/budget_progress" />
 
                 <TextView
                     android:id="@+id/tvBudgetDisplay"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/main_budget_unset"
-                    android:textColor="@color/white"
-                    android:textSize="13sp"
-                    android:textStyle="italic"
+                    android:layout_marginTop="10dp"
                     android:clickable="true"
-                    android:focusable="true"/>
+                    android:focusable="true"
+                    android:text="@string/main_budget_unset"
+                    android:textColor="@color/wallet_text_soft"
+                    android:textSize="12sp"
+                    android:textStyle="italic" />
 
                 <TextView
                     android:id="@+id/tvBudgetStatus"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@color/wallet_overlay"
-                    android:padding="10dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_status_pill"
+                    android:maxLines="2"
+                    android:paddingStart="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="8dp"
                     android:text="@string/main_budget_unset"
-                    android:textColor="@android:color/white"
-                    android:textSize="13sp"
-                    android:gravity="center"/>
+                    android:textColor="@color/wallet_text_soft"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
-
-        </androidx.cardview.widget.CardView>
-
-        <!-- SEARCH -->
+        </FrameLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilSearch"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+            style="@style/Widget.QuanLyChiTieu.TextInputLayout.Dense"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
+            android:layout_marginTop="4dp"
             android:layout_marginEnd="20dp"
             android:hint="@string/main_search_hint"
-            app:startIconDrawable="@android:drawable/ic_menu_search"
-            app:startIconTint="@color/text_secondary"
-            app:boxBackgroundColor="@android:color/white"
-            app:boxStrokeColor="@color/brand_accent"
-            app:hintTextColor="@color/brand_accent"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusBottomEnd="12dp">
+            app:startIconDrawable="@drawable/ic_search">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etSearch"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="text"
                 android:imeOptions="actionSearch"
+                android:inputType="text"
                 android:maxLines="1"
-                android:textColor="@color/text_primary"/>
+                android:textColor="@color/text_primary"
+                android:textSize="15sp" />
         </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- FILTER CHIPS -->
 
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:scrollbars="none"
+            android:clipToPadding="false"
             android:paddingStart="20dp"
             android:paddingEnd="20dp"
-            android:clipToPadding="false">
+            android:scrollbars="none">
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupType"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:singleSelection="true"
-                app:selectionRequired="true"
+                android:layout_marginTop="6dp"
                 app:chipSpacingHorizontal="8dp"
-                android:layout_marginTop="8dp">
+                app:selectionRequired="true"
+                app:singleSelection="true">
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipAll"
@@ -228,7 +270,7 @@
                     android:layout_height="wrap_content"
                     android:checkable="true"
                     android:checked="true"
-                    android:text="@string/main_filter_all"/>
+                    android:text="@string/main_filter_all" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipIncome"
@@ -236,7 +278,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checkable="true"
-                    android:text="@string/main_filter_income"/>
+                    android:text="@string/main_filter_income" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipExpense"
@@ -244,21 +286,19 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checkable="true"
-                    android:text="@string/main_filter_expense"/>
+                    android:text="@string/main_filter_expense" />
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
-
-        <!-- HISTORY TITLE -->
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:layout_marginEnd="20dp"
-            android:layout_marginBottom="4dp">
+            android:layout_marginBottom="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/tvHistoryTitle"
@@ -266,19 +306,17 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/main_history"
+                android:textColor="@color/text_primary"
                 android:textSize="17sp"
-                android:textStyle="bold"
-                android:textColor="@color/text_primary"/>
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvHistoryCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_secondary"
-                android:textSize="12sp"/>
+                android:textSize="12sp" />
         </LinearLayout>
-
-        <!-- TRANSACTION LIST -->
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -289,21 +327,18 @@
                 android:id="@+id/rvTransactions"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
-                android:paddingBottom="8dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
                 android:clipToPadding="false"
-                android:scrollbars="vertical"/>
+                android:paddingBottom="8dp"
+                android:scrollbars="vertical" />
 
-            <TextView
-                android:id="@+id/tvEmptyHistory"
-                android:layout_width="wrap_content"
+            <include
+                android:id="@+id/emptyHistory"
+                layout="@layout/view_empty_state"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/main_empty"
-                android:textColor="@color/text_muted"
-                android:textSize="14sp"
-                android:visibility="gone"/>
+                android:layout_gravity="center" />
 
             <ProgressBar
                 android:id="@+id/progressMain"
@@ -311,44 +346,67 @@
                 android:layout_height="36dp"
                 android:layout_gravity="center"
                 android:indeterminateTint="@color/brand_accent"
-                android:visibility="gone"/>
+                android:visibility="gone" />
         </FrameLayout>
-
     </LinearLayout>
 
-    <!-- ================= CALENDAR VIEW ================= -->
+    <!-- ================= CALENDAR ================= -->
 
     <LinearLayout
         android:id="@+id/layoutCalendarView"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:background="@color/surface"
         android:orientation="vertical"
         android:visibility="gone"
-        android:background="@color/surface"
-        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
 
-        <CalendarView
-            android:id="@+id/calendarView"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@android:color/white"
-            android:elevation="4dp"
-            android:layout_marginBottom="8dp"/>
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="12dp"
+            android:text="@string/main_calendar_screen_title"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            app:cardBackgroundColor="@color/surface_card"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/divider"
+            app:strokeWidth="1dp">
+
+            <CalendarView
+                android:id="@+id/calendarView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:firstDayOfWeek="2"
+                android:showWeekNumber="false" />
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:id="@+id/tvSelectedDateTitle"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="20dp"
             android:layout_marginBottom="8dp"
             android:text="@string/main_history"
-            android:textStyle="bold"
             android:textColor="@color/text_primary"
-            android:textSize="15sp"/>
+            android:textSize="15sp"
+            android:textStyle="bold" />
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -359,78 +417,90 @@
                 android:id="@+id/rvCalendarTransactions"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"/>
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp" />
 
-            <TextView
-                android:id="@+id/tvEmptyCalendar"
-                android:layout_width="wrap_content"
+            <include
+                android:id="@+id/emptyCalendar"
+                layout="@layout/view_empty_state"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/main_empty_calendar"
-                android:textColor="@color/text_muted"
-                android:textSize="14sp"
-                android:visibility="gone"/>
+                android:layout_gravity="center" />
         </FrameLayout>
     </LinearLayout>
 
-    <!-- ================= REPORT VIEW ================= -->
+    <!-- ================= REPORT ================= -->
 
     <LinearLayout
         android:id="@+id/layoutReportView"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:orientation="vertical"
-        android:padding="16dp"
-        android:visibility="gone"
         android:background="@color/surface"
-        app:layout_constraintTop_toTopOf="parent"
+        android:orientation="vertical"
+        android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/main_report_title"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="@color/brand_primary"
-            android:layout_marginBottom="12dp"/>
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="18dp"
+            android:text="@string/main_report_screen_title"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="20dp"
+            android:text="@string/main_report_subtitle"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
 
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/toggleReport"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:singleSelection="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="20dp"
+            app:checkedButton="@id/btnReportExpense"
             app:selectionRequired="true"
-            app:checkedButton="@id/btnReportExpense">
+            app:singleSelection="true">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnReportExpense"
-                style="?attr/materialButtonOutlinedStyle"
+                style="@style/Widget.QuanLyChiTieu.Button.Secondary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="@string/main_report_expense"/>
+                android:text="@string/main_report_expense" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnReportIncome"
-                style="?attr/materialButtonOutlinedStyle"
+                style="@style/Widget.QuanLyChiTieu.Button.Secondary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="@string/main_report_income"/>
+                android:text="@string/main_report_income" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <TextView
             android:id="@+id/tvReportTotal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="4dp"
             android:textColor="@color/text_primary"
-            android:textSize="14sp"
-            android:layout_marginBottom="4dp"/>
+            android:textSize="14sp" />
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -440,19 +510,18 @@
             <com.github.mikephil.charting.charts.PieChart
                 android:id="@+id/pieChart"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"/>
+                android:layout_height="match_parent"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginBottom="8dp" />
 
-            <TextView
-                android:id="@+id/tvReportEmpty"
-                android:layout_width="wrap_content"
+            <include
+                android:id="@+id/emptyReport"
+                layout="@layout/view_empty_state"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/main_report_empty"
-                android:textColor="@color/text_muted"
-                android:textSize="14sp"
-                android:visibility="gone"/>
+                android:layout_gravity="center" />
         </FrameLayout>
-
     </LinearLayout>
 
     <!-- ================= BOTTOM NAVIGATION ================= -->
@@ -461,18 +530,17 @@
         android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
-        android:minHeight="60dp"
-        app:elevation="12dp"
-        app:itemIconTint="@color/brand_primary"
-        app:itemTextColor="@color/brand_primary"
-        app:itemIconSize="22dp"
-        app:itemPaddingTop="2dp"
+        android:background="@color/surface_card"
+        android:minHeight="64dp"
+        app:elevation="8dp"
+        app:itemIconSize="24dp"
+        app:itemIconTint="@color/nav_item_color"
         app:itemPaddingBottom="2dp"
+        app:itemPaddingTop="2dp"
+        app:itemTextColor="@color/nav_item_color"
         app:labelVisibilityMode="labeled"
-        app:menu="@menu/bottom_nav_menu"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
-
+        app:menu="@menu/bottom_nav_menu" />
 </androidx.constraintlayout.widget.ConstraintLayout>

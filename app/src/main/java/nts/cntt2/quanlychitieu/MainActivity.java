@@ -6,13 +6,13 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -69,13 +69,13 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
     private TextView tvBudgetDisplay;
     private TextView tvBudgetStatus;
     private TextView tvHistoryCount;
-    private TextView tvEmptyHistory;
     private TextView tvSelectedDateTitle;
-    private TextView tvEmptyCalendar;
     private TextView tvReportTotal;
-    private TextView tvReportEmpty;
 
-    private CardView cardWallet;
+    private View emptyHistory;
+    private View emptyCalendar;
+    private View emptyReport;
+    private View cardWallet;
     private ProgressBar pbBudget;
     private ProgressBar progressMain;
     private RecyclerView rvTransactions;
@@ -126,11 +126,30 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
         tvBudgetDisplay = findViewById(R.id.tvBudgetDisplay);
         tvBudgetStatus = findViewById(R.id.tvBudgetStatus);
         tvHistoryCount = findViewById(R.id.tvHistoryCount);
-        tvEmptyHistory = findViewById(R.id.tvEmptyHistory);
         tvSelectedDateTitle = findViewById(R.id.tvSelectedDateTitle);
-        tvEmptyCalendar = findViewById(R.id.tvEmptyCalendar);
         tvReportTotal = findViewById(R.id.tvReportTotal);
-        tvReportEmpty = findViewById(R.id.tvReportEmpty);
+
+        emptyHistory = findViewById(R.id.emptyHistory);
+        emptyCalendar = findViewById(R.id.emptyCalendar);
+        emptyReport = findViewById(R.id.emptyReport);
+        bindEmptyState(
+                emptyHistory,
+                R.drawable.ic_receipt,
+                R.string.main_empty_title,
+                R.string.main_empty_message
+        );
+        bindEmptyState(
+                emptyCalendar,
+                R.drawable.ic_calendar,
+                R.string.main_empty_calendar_title,
+                R.string.main_empty_calendar_message
+        );
+        bindEmptyState(
+                emptyReport,
+                R.drawable.ic_chart,
+                R.string.main_empty_report_title,
+                R.string.main_empty_report_message
+        );
 
         cardWallet = findViewById(R.id.cardWallet);
         pbBudget = findViewById(R.id.pbBudget);
@@ -276,7 +295,7 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
         viewModel.getCalendarTransactions().observe(this, transactions -> {
             calendarAdapter.submitList(transactions);
             boolean empty = transactions == null || transactions.isEmpty();
-            tvEmptyCalendar.setVisibility(empty ? View.VISIBLE : View.GONE);
+            emptyCalendar.setVisibility(empty ? View.VISIBLE : View.GONE);
         });
 
         viewModel.getCategoryTotals().observe(this, this::renderChart);
@@ -285,7 +304,7 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
             boolean busy = Boolean.TRUE.equals(loading);
             progressMain.setVisibility(busy ? View.VISIBLE : View.GONE);
             if (busy) {
-                tvEmptyHistory.setVisibility(View.GONE);
+                emptyHistory.setVisibility(View.GONE);
             } else {
                 updateHistoryState(adapter.getCurrentList());
             }
@@ -310,18 +329,14 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
         currentBudget = summary.monthlyBudget;
 
         tvBalance.setText(MoneyUtils.formatVnd(summary.totalBalance));
-        tvMonthlyIncome.setText(
-                getString(R.string.main_income, MoneyUtils.formatVnd(summary.monthlyIncome))
-        );
-        tvMonthlyExpense.setText(
-                getString(R.string.main_expense, MoneyUtils.formatVnd(summary.monthlyExpense))
-        );
+        tvMonthlyIncome.setText(MoneyUtils.formatVnd(summary.monthlyIncome));
+        tvMonthlyExpense.setText(MoneyUtils.formatVnd(summary.monthlyExpense));
 
         if (summary.monthlyBudget <= 0) {
             pbBudget.setProgress(0);
             tvBudgetDisplay.setText(R.string.main_budget_unset);
             tvBudgetStatus.setText(R.string.main_budget_unset);
-            applyBudgetColors(R.color.wallet_gradient_start, R.color.budget_progress);
+            applyBudgetState(false, R.color.budget_progress);
             return;
         }
 
@@ -335,27 +350,42 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
             tvBudgetStatus.setText(
                     getString(R.string.main_budget_over, MoneyUtils.formatVnd(-summary.remaining))
             );
-            applyBudgetColors(R.color.expense_red, R.color.wallet_expense_text);
+            applyBudgetState(true, R.color.expense_red);
         } else {
             tvBudgetStatus.setText(
                     getString(R.string.main_budget_left, MoneyUtils.formatVnd(summary.remaining))
             );
-            applyBudgetColors(R.color.wallet_gradient_start, R.color.budget_progress);
+            applyBudgetState(false, R.color.budget_progress);
         }
     }
 
-    private void applyBudgetColors(int cardColorRes, int progressColorRes) {
-        cardWallet.setCardBackgroundColor(ContextCompat.getColor(this, cardColorRes));
+    private void applyBudgetState(boolean overBudget, int progressColorRes) {
+        tvBudgetStatus.setBackgroundResource(
+                overBudget ? R.drawable.bg_status_pill_over : R.drawable.bg_status_pill
+        );
+        tvBudgetStatus.setTextColor(ContextCompat.getColor(
+                this,
+                overBudget ? R.color.wallet_status_over_text : R.color.wallet_text_soft
+        ));
         pbBudget.setProgressTintList(
                 ColorStateList.valueOf(ContextCompat.getColor(this, progressColorRes))
         );
+    }
+
+    private void bindEmptyState(View root, int iconRes, int titleRes, int messageRes) {
+        ImageView icon = root.findViewById(R.id.ivEmptyIcon);
+        TextView title = root.findViewById(R.id.tvEmptyTitle);
+        TextView message = root.findViewById(R.id.tvEmptyMessage);
+        icon.setImageResource(iconRes);
+        title.setText(titleRes);
+        message.setText(messageRes);
     }
 
     private void updateHistoryState(List<TransactionModel> transactions) {
         int count = transactions == null ? 0 : transactions.size();
         tvHistoryCount.setText(getString(R.string.main_transaction_count, count));
         boolean empty = count == 0 && !Boolean.TRUE.equals(viewModel.getLoading().getValue());
-        tvEmptyHistory.setVisibility(empty ? View.VISIBLE : View.GONE);
+        emptyHistory.setVisibility(empty ? View.VISIBLE : View.GONE);
     }
 
     private void updateCalendarTitle(long millis) {
@@ -368,7 +398,7 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
         if (totals == null || totals.isEmpty()) {
             pieChart.clear();
             pieChart.setVisibility(View.INVISIBLE);
-            tvReportEmpty.setVisibility(View.VISIBLE);
+            emptyReport.setVisibility(View.VISIBLE);
             tvReportTotal.setText(
                     getString(
                             R.string.main_report_total,
@@ -402,11 +432,15 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
         pieChart.setDrawEntryLabels(false);
         pieChart.setHoleRadius(42f);
         pieChart.setTransparentCircleRadius(46f);
+        pieChart.setHoleColor(ContextCompat.getColor(this, R.color.surface_card));
+        pieChart.setTransparentCircleColor(ContextCompat.getColor(this, R.color.surface_card));
         pieChart.setCenterText(MoneyUtils.formatVnd(total));
+        pieChart.setCenterTextColor(ContextCompat.getColor(this, R.color.text_primary));
         pieChart.setCenterTextSize(14f);
+        pieChart.getLegend().setTextColor(ContextCompat.getColor(this, R.color.text_primary));
         pieChart.getLegend().setWordWrapEnabled(true);
         pieChart.setVisibility(View.VISIBLE);
-        tvReportEmpty.setVisibility(View.GONE);
+        emptyReport.setVisibility(View.GONE);
         pieChart.animateY(400);
         pieChart.invalidate();
 
