@@ -1,102 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="6dp"
-    android:layout_marginBottom="6dp"
-    android:layout_marginStart="2dp"
-    android:layout_marginEnd="2dp"
-    android:foreground="?attr/selectableItemBackground"
+    android:layout_marginStart="0dp"
+    android:layout_marginTop="4dp"
+    android:layout_marginEnd="0dp"
+    android:layout_marginBottom="4dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="2dp"
-    app:cardBackgroundColor="@android:color/white">
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/surface_card"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/divider"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="14dp"
+        android:paddingStart="12dp"
         android:paddingTop="12dp"
-        android:paddingEnd="6dp"
-        android:paddingBottom="12dp"
-        android:gravity="center_vertical">
+        android:paddingEnd="4dp"
+        android:paddingBottom="12dp">
 
-        <androidx.cardview.widget.CardView
+        <ImageView
+            android:id="@+id/ivItemIcon"
             android:layout_width="42dp"
             android:layout_height="42dp"
-            app:cardCornerRadius="21dp"
-            app:cardElevation="0dp"
-            app:cardBackgroundColor="@color/icon_background">
-
-            <TextView
-                android:id="@+id/tvItemIcon"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                tools:text="💰"
-                android:textSize="18sp"
-                android:layout_gravity="center"/>
-        </androidx.cardview.widget.CardView>
+            android:background="@drawable/bg_icon_circle"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:padding="9dp"
+            android:src="@drawable/ic_other"
+            app:tint="@color/text_secondary" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="14dp"
-            android:layout_marginEnd="8dp">
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvItemCategory"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                tools:text="Danh mục"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="@color/text_primary"
+                android:ellipsize="end"
                 android:maxLines="1"
-                android:ellipsize="end"/>
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="Danh mục" />
 
             <TextView
                 android:id="@+id/tvItemNote"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                tools:text="Ghi chú kèm theo"
-                android:textSize="12sp"
-                android:textColor="@color/text_secondary"
                 android:layout_marginTop="2dp"
+                android:ellipsize="end"
                 android:maxLines="1"
-                android:ellipsize="end"/>
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                tools:text="Ghi chú kèm theo" />
 
             <TextView
                 android:id="@+id/tvItemDate"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                tools:text="30/11/2026 12:00"
-                android:textSize="11sp"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:textColor="@color/text_muted"
-                android:layout_marginTop="2dp"/>
+                android:textSize="11sp"
+                tools:text="30/11/2026 12:00" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvItemAmount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            tools:text="0 đ"
+            android:layout_marginEnd="2dp"
+            android:maxLines="1"
             android:textStyle="bold"
             android:textSize="15sp"
-            android:layout_gravity="center_vertical"/>
+            tools:text="+ 0 đ" />
 
         <ImageButton
             android:id="@+id/btnDelete"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@android:drawable/ic_menu_delete"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:padding="8dp"
-            android:contentDescription="@string/main_delete_confirm"/>
+            android:contentDescription="@string/main_delete_confirm"
+            android:padding="9dp"
+            android:src="@drawable/ic_delete"
+            app:tint="@color/text_muted" />
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

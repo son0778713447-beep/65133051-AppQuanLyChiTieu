@@ -1,9 +1,11 @@
 package nts.cntt2.quanlychitieu;
 
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -13,6 +15,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import nts.cntt2.quanlychitieu.data.model.TransactionModel;
+import nts.cntt2.quanlychitieu.util.CategoryIcons;
 import nts.cntt2.quanlychitieu.util.DateUtils;
 import nts.cntt2.quanlychitieu.util.MoneyUtils;
 
@@ -94,13 +97,19 @@ public class TransactionAdapter extends ListAdapter<TransactionModel, Transactio
         holder.tvItemAmount.setText(
                 MoneyUtils.formatSignedVnd(Math.abs(transaction.getAmount()), income)
         );
-        holder.tvItemAmount.setTextColor(
+        int amountColor = ContextCompat.getColor(
+                holder.itemView.getContext(),
+                income ? R.color.income_green : R.color.expense_red
+        );
+        holder.tvItemAmount.setTextColor(amountColor);
+        holder.ivItemIcon.setImageResource(CategoryIcons.iconResFor(category));
+        holder.ivItemIcon.setImageTintList(ColorStateList.valueOf(amountColor));
+        holder.ivItemIcon.setBackgroundTintList(ColorStateList.valueOf(
                 ContextCompat.getColor(
                         holder.itemView.getContext(),
-                        income ? R.color.income_green : R.color.expense_red
+                        income ? R.color.income_soft : R.color.expense_soft
                 )
-        );
-        holder.tvItemIcon.setText(income ? "💰" : "💸");
+        ));
 
         holder.itemView.setOnClickListener(
                 view -> listener.onTransactionClick(transaction)
@@ -111,7 +120,7 @@ public class TransactionAdapter extends ListAdapter<TransactionModel, Transactio
     }
 
     static class TransactionViewHolder extends RecyclerView.ViewHolder {
-        final TextView tvItemIcon;
+        final ImageView ivItemIcon;
         final TextView tvItemCategory;
         final TextView tvItemNote;
         final TextView tvItemDate;
@@ -120,7 +129,7 @@ public class TransactionAdapter extends ListAdapter<TransactionModel, Transactio
 
         TransactionViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvItemIcon = itemView.findViewById(R.id.tvItemIcon);
+            ivItemIcon = itemView.findViewById(R.id.ivItemIcon);
             tvItemCategory = itemView.findViewById(R.id.tvItemCategory);
             tvItemNote = itemView.findViewById(R.id.tvItemNote);
             tvItemDate = itemView.findViewById(R.id.tvItemDate);
