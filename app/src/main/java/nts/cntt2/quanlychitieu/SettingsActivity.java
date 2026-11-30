@@ -3,20 +3,49 @@ package nts.cntt2.quanlychitieu;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.firebase.auth.FirebaseUser;
 
+import nts.cntt2.quanlychitieu.data.model.TransactionModel;
 import nts.cntt2.quanlychitieu.data.repository.AuthRepository;
 import nts.cntt2.quanlychitieu.data.repository.RepositoryCallback;
+import nts.cntt2.quanlychitieu.data.repository.TransactionRepository;
+import nts.cntt2.quanlychitieu.util.CsvExporter;
+
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class SettingsActivity extends AppCompatActivity {
 
     private final AuthRepository authRepository = new AuthRepository();
+    private final TransactionRepository transactionRepository = new TransactionRepository();
+    private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
+
+    private final ActivityResultLauncher<String> exportLauncher =
+            registerForActivityResult(
+                    new ActivityResultContracts.CreateDocument("text/csv"),
+                    uri -> {
+                        if (uri != null) {
+                            writeCsv(uri);
+                        }
+                    }
+            );
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +65,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         findViewById(R.id.btnBack).setOnClickListener(view -> finish());
         findViewById(R.id.btnResetPassword).setOnClickListener(view -> confirmPasswordReset());
+        findViewById(R.id.btnExportCsv).setOnClickListener(view -> exportTransactions());
         findViewById(R.id.btnLogout).setOnClickListener(view -> confirmLogout());
     }
 
@@ -67,8 +97,79 @@ public class SettingsActivity extends AppCompatActivity {
         });
     }
 
-    private void confirmLogout() {
-        new MaterialAlertDialogBuilder(this)
+    private void exportTransactions() {
+        if (authRepository.getCurrentUser() == null) {
+            openLogin();
+            return;
+        }
+        String fileName = "quanlychitieu-"
+                + new SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(new Date())
+                + ".csv";
+        exportLauncher.launch(fileName);
+    }
+
+    private void writeCsv(Uri uri) {
+        FirebaseUser user = authRepository.getCurrentUser();
+        if (user == null) {
+            openLogin();
+            return;
+        }
+
+        transactionRepository.getTransactionsOnce(
+                user.getUid(),
+                new RepositoryCallback<List<TransactionModel>>() {
+                    @Override
+                    public void onSuccess(List<TransactionModel> result) {
+                        if (result == null || result.isEmpty()) {
+                            Toast.makeText(
+                                    SettingsActivity.this,
+                                    R.string.settings_export_empty,
+                                    Toast.LENGTH_LONG
+                            ).show();
+                            return;
+                        }
+                        ioExecutor.execute(() -> writeToUri(uri, result));
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                        Toast.makeText(
+                                SettingsActivity.this,
+                                message,
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                }
+        );
+    }
+
+    private void writeToUri(Uri uri, List<TransactionModel> transactions) {
+        boolean written = false;
+        try (OutputStream output = getContentResolver().openOutputStream(uri, "w")) {
+            if (output != null) {
+                output.write(CsvExporter.UTF8_BOM.getBytes(StandardCharsets.UTF_8));
+                output.write(CsvExporter.buildCsv(transactions).getBytes(StandardCharsets.UTF_8));
+                output.flush();
+                written = true;
+            }
+        } catch (IOException ignored) {
+            written = false;
+        }
+
+        final boolean success = written;
+        runOnUiThread(() -> {
+            if (isFinishing()) {
+                return;
+            }
+            Toast.makeText(
+                    SettingsActivity.this,
+                    success ? R.string.settings_export_success : R.string.settings_export_error,
+                    Toast.LENGTH_LONG
+            ).show();
+        });
+    }
+
+    private void confirmLogout() {        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.settings_logout)
                 .setMessage(R.string.settings_logout_confirm)
                 .setNegativeButton(android.R.string.cancel, null)
@@ -93,5 +194,11 @@ public class SettingsActivity extends AppCompatActivity {
         } catch (PackageManager.NameNotFoundException exception) {
             return "1.0";
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        ioExecutor.shutdown();
+        super.onDestroy();
     }
 }

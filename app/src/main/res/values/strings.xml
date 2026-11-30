@@ -73,6 +73,10 @@
     <string name="settings_logout">Đăng xuất</string>
     <string name="settings_logout_confirm">Bạn có chắc muốn đăng xuất khỏi tài khoản này không?</string>
     <string name="settings_version">Phiên bản %1$s</string>
+    <string name="settings_export">Xuất CSV</string>
+    <string name="settings_export_empty">Chưa có giao dịch để xuất</string>
+    <string name="settings_export_success">Đã xuất file CSV</string>
+    <string name="settings_export_error">Không thể xuất file. Vui lòng thử lại.</string>
 
     <!-- Thêm / sửa giao dịch -->
     <string name="add_title_new">Thêm giao dịch mới</string>
