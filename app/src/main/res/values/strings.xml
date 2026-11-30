@@ -73,13 +73,17 @@
     <!-- Cài đặt -->
     <string name="settings_title">Cài đặt</string>
     <string name="settings_back">Quay lại</string>
-    <string name="settings_account">TÀI KHOẢN</string>
+    <string name="settings_account_label">TÀI KHOẢN</string>
+    <string name="settings_options_label">TÙY CHỌN</string>
     <string name="settings_reset_password">Đặt lại mật khẩu</string>
+    <string name="settings_reset_subtitle">Gửi liên kết đặt lại qua email</string>
     <string name="settings_reset_confirm">Gửi email đặt lại mật khẩu tới %1$s?</string>
     <string name="settings_logout">Đăng xuất</string>
+    <string name="settings_logout_subtitle">Đăng xuất khỏi thiết bị này</string>
     <string name="settings_logout_confirm">Bạn có chắc muốn đăng xuất khỏi tài khoản này không?</string>
     <string name="settings_version">Phiên bản %1$s</string>
     <string name="settings_export">Xuất CSV</string>
+    <string name="settings_export_subtitle">Lưu toàn bộ giao dịch ra tệp CSV</string>
     <string name="settings_export_empty">Chưa có giao dịch để xuất</string>
     <string name="settings_export_success">Đã xuất file CSV</string>
     <string name="settings_export_error">Không thể xuất file. Vui lòng thử lại.</string>

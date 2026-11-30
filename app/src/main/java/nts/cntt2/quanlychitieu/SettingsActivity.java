@@ -60,9 +60,14 @@ public class SettingsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_settings);
         WindowInsetsUtils.apply(this);
 
+        TextView tvAvatar = findViewById(R.id.tvAvatar);
         TextView tvAccountEmail = findViewById(R.id.tvAccountEmail);
         TextView tvVersion = findViewById(R.id.tvVersion);
-        tvAccountEmail.setText(authRepository.getCurrentEmail());
+        String email = authRepository.getCurrentEmail();
+        tvAccountEmail.setText(email);
+        if (email != null && !email.trim().isEmpty()) {
+            tvAvatar.setText(email.substring(0, 1).toUpperCase(Locale.getDefault()));
+        }
         tvVersion.setText(getString(R.string.settings_version, versionName()));
 
         findViewById(R.id.btnBack).setOnClickListener(view -> finish());
