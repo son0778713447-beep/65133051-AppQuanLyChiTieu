@@ -12,7 +12,6 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -30,7 +29,7 @@ import nts.cntt2.quanlychitieu.util.WindowInsetsUtils;
 import java.util.Calendar;
 import java.util.Locale;
 
-public class AddTransactionActivity extends AppCompatActivity {
+public class AddTransactionActivity extends BaseActivity {
 
     private AddTransactionViewModel viewModel;
 
@@ -54,7 +53,7 @@ public class AddTransactionActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_transaction);
-        WindowInsetsUtils.apply(this);
+        WindowInsetsUtils.apply(this, true);
 
         viewModel = new ViewModelProvider(this).get(AddTransactionViewModel.class);
         transactionId = getIntent().getStringExtra("transaction_id");
@@ -98,7 +97,7 @@ public class AddTransactionActivity extends AppCompatActivity {
         };
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
-                android.R.layout.simple_dropdown_item_1line,
+                R.layout.item_category_dropdown,
                 categories
         );
         etCategory.setAdapter(adapter);

@@ -134,6 +134,7 @@
                             android:imeOptions="actionNext"
                             android:inputType="text"
                             android:maxLines="1"
+                            android:popupBackground="@drawable/bg_dropdown_menu"
                             android:textColor="@color/text_primary"
                             android:textSize="15sp" />
                     </com.google.android.material.textfield.TextInputLayout>

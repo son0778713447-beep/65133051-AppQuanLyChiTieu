@@ -4,10 +4,10 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.button.MaterialButton;
@@ -18,7 +18,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import nts.cntt2.quanlychitieu.util.AuthFormValidator;
 import nts.cntt2.quanlychitieu.util.WindowInsetsUtils;
 
-public class LoginActivity extends AppCompatActivity {
+public class LoginActivity extends BaseActivity {
 
     private TextInputLayout tilEmail;
     private TextInputLayout tilPassword;
@@ -27,6 +27,7 @@ public class LoginActivity extends AppCompatActivity {
     private MaterialButton btnLogin;
     private MaterialButton btnRegister;
     private ProgressBar progressLogin;
+    private ScrollView scrollLogin;
     private AuthViewModel authViewModel;
 
     @Override
@@ -40,7 +41,7 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_login);
-        WindowInsetsUtils.apply(this);
+        WindowInsetsUtils.apply(this, true);
 
         tilEmail = findViewById(R.id.tilEmail);
         tilPassword = findViewById(R.id.tilPassword);
@@ -49,6 +50,25 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin = findViewById(R.id.btnLogin);
         btnRegister = findViewById(R.id.btnRegister);
         progressLogin = findViewById(R.id.progressLogin);
+        scrollLogin = findViewById(R.id.scrollLogin);
+
+        View.OnFocusChangeListener keepLoginVisible = (view, hasFocus) -> {
+            if (hasFocus) {
+                scrollLogin.postDelayed(this::revealLoginButton, 400);
+            }
+        };
+        etEmail.setOnFocusChangeListener(keepLoginVisible);
+        etPassword.setOnFocusChangeListener(keepLoginVisible);
+        etPassword.setOnEditorActionListener((view, actionId, event) -> {
+            attemptLogin();
+            return true;
+        });
+        scrollLogin.addOnLayoutChangeListener(
+                (view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+                    if (bottom - top < oldBottom - oldTop) {
+                        view.postDelayed(this::revealLoginButton, 500);
+                    }
+                });
 
         observeViewModel();
 
@@ -155,6 +175,28 @@ public class LoginActivity extends AppCompatActivity {
 
     private String textOf(TextInputEditText input) {
         return input.getText() == null ? "" : input.getText().toString();
+    }
+
+    /**
+     * Keeps the primary button above the keyboard. The root layout is padded by the
+     * IME inset, which shrinks this ScrollView; scrolling to the button makes it
+     * reachable without dismissing the keyboard.
+     */
+    private void revealLoginButton() {
+        int margin = Math.round(16 * getResources().getDisplayMetrics().density);
+        int target = bottomInScrollContent(btnLogin) + margin - scrollLogin.getHeight();
+        scrollLogin.scrollTo(0, Math.max(0, target));
+    }
+
+    private int bottomInScrollContent(View view) {
+        int bottom = view.getBottom();
+        View content = scrollLogin.getChildAt(0);
+        android.view.ViewParent parent = view.getParent();
+        while (parent instanceof View && parent != content) {
+            bottom += ((View) parent).getTop();
+            parent = parent.getParent();
+        }
+        return bottom;
     }
 
     private void openMain() {

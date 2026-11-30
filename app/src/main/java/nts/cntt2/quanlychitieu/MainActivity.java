@@ -12,7 +12,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -43,7 +42,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-public class MainActivity extends AppCompatActivity implements TransactionAdapter.Listener {
+public class MainActivity extends BaseActivity implements TransactionAdapter.Listener {
 
     private static final int[] CHART_COLOR_RES = {
             R.color.chart_1,
@@ -306,7 +305,7 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
             if (busy) {
                 emptyHistory.setVisibility(View.GONE);
             } else {
-                updateHistoryState(adapter.getCurrentList());
+                updateHistoryState(viewModel.getVisibleTransactions().getValue());
             }
         });
 

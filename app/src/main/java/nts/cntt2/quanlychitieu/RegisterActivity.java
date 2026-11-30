@@ -6,7 +6,6 @@ import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.button.MaterialButton;
@@ -16,7 +15,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import nts.cntt2.quanlychitieu.util.AuthFormValidator;
 import nts.cntt2.quanlychitieu.util.WindowInsetsUtils;
 
-public class RegisterActivity extends AppCompatActivity {
+public class RegisterActivity extends BaseActivity {
 
     private TextInputLayout tilRegisterEmail;
     private TextInputLayout tilRegisterPassword;
@@ -39,7 +38,7 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_register);
-        WindowInsetsUtils.apply(this);
+        WindowInsetsUtils.apply(this, true);
 
         tilRegisterEmail = findViewById(R.id.tilRegisterEmail);
         tilRegisterPassword = findViewById(R.id.tilRegisterPassword);

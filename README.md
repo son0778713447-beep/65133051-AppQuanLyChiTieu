@@ -17,19 +17,17 @@ chỉ chủ tài khoản mới đọc/ghi được dữ liệu của mình.
 - Lịch xem giao dịch theo từng ngày.
 - Biểu đồ tròn phân tích thu/chi theo danh mục trong tháng hiện tại.
 - Xuất toàn bộ giao dịch ra CSV (UTF-8, mở được bằng Excel).
-- Giao diện tiếng Việt, Material 3, hỗ trợ xoay màn hình.
+- Giao diện tiếng Việt, Material 3, tự động sáng/tối theo hệ thống, hỗ trợ xoay màn hình.
 
 ## Ảnh chụp màn hình
 
-<p align="center">
-  <img src="docs/screenshots/login.png" width="220" alt="Đăng nhập">
-  <img src="docs/screenshots/main.png" width="220" alt="Màn hình chính">
-  <img src="docs/screenshots/add.png" width="220" alt="Thêm giao dịch">
-</p>
-<p align="center">
-  <img src="docs/screenshots/report.png" width="220" alt="Báo cáo">
-  <img src="docs/screenshots/settings.png" width="220" alt="Cài đặt">
-</p>
+| Màn hình | Giao diện sáng | Giao diện tối |
+|---|---|---|
+| Đăng nhập | <img src="docs/screenshots/login-light.png" width="220" alt="Đăng nhập – giao diện sáng"> | <img src="docs/screenshots/login-dark.png" width="220" alt="Đăng nhập – giao diện tối"> |
+| Trang chính | <img src="docs/screenshots/main-light.png" width="220" alt="Trang chính – giao diện sáng"> | <img src="docs/screenshots/main-dark.png" width="220" alt="Trang chính – giao diện tối"> |
+| Thêm giao dịch | <img src="docs/screenshots/add-light.png" width="220" alt="Thêm giao dịch – giao diện sáng"> | <img src="docs/screenshots/add-dark.png" width="220" alt="Thêm giao dịch – giao diện tối"> |
+| Báo cáo | <img src="docs/screenshots/report-light.png" width="220" alt="Báo cáo – giao diện sáng"> | <img src="docs/screenshots/report-dark.png" width="220" alt="Báo cáo – giao diện tối"> |
+| Cài đặt | <img src="docs/screenshots/settings-light.png" width="220" alt="Cài đặt – giao diện sáng"> | <img src="docs/screenshots/settings-dark.png" width="220" alt="Cài đặt – giao diện tối"> |
 
 ## Công nghệ
 
@@ -50,10 +48,11 @@ app/src/main/java/nts/cntt2/quanlychitieu/
 ├── data/model/          # UserModel, TransactionModel (giữ schema Firestore cũ)
 ├── data/repository/     # AuthRepository, UserRepository, TransactionRepository
 ├── util/                # MoneyUtils, DateUtils, ValidationUtils, BudgetCalculator,
-│                        # TransactionFilter, CsvExporter, AuthFormValidator
+│                        # TransactionFilter, CsvExporter, AuthFormValidator, WindowInsetsUtils
 ├── AuthViewModel.java
 ├── MainViewModel.java
 ├── AddTransactionViewModel.java
+├── QuanLyChiTieuApp.java / BaseActivity.java
 ├── LoginActivity.java / RegisterActivity.java
 ├── MainActivity.java
 ├── AddTransactionActivity.java
@@ -134,7 +133,7 @@ APK nằm tại `app/build/outputs/apk/debug/app-debug.apk`.
 ./gradlew :app:testDebugUnitTest
 ```
 
-Bộ test hiện có 46 test cho tiền tệ, ngày giờ, validate form, ngân sách tháng, lọc giao dịch
+Bộ test hiện có 57 bài kiểm thử cho tiền tệ, ngày giờ, validate form, ngân sách tháng, lọc giao dịch
 và xuất CSV.
 
 Chạy thử trên emulator/điện thoại:
