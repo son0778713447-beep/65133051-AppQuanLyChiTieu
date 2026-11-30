@@ -2,82 +2,128 @@ package nts.cntt2.quanlychitieu;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
+import android.view.View;
+import android.widget.ProgressBar;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+
+import nts.cntt2.quanlychitieu.util.AuthFormValidator;
+
 public class RegisterActivity extends AppCompatActivity {
-    private EditText etRegisterEmail, etRegisterPassword, etConfirmPassword;
-    private Button btnConfirmRegister, tvBackToLogin; // Đổi kiểu dữ liệu tvBackToLogin thành Button để khớp với MaterialButton trong XML mới
+
+    private TextInputLayout tilRegisterEmail;
+    private TextInputLayout tilRegisterPassword;
+    private TextInputLayout tilConfirmPassword;
+    private TextInputEditText etRegisterEmail;
+    private TextInputEditText etRegisterPassword;
+    private TextInputEditText etConfirmPassword;
+    private MaterialButton btnRegisterSubmit;
+    private ProgressBar progressRegister;
     private AuthViewModel authViewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_register);
-
-        // Ánh xạ các ô nhập liệu
-        etRegisterEmail = findViewById(R.id.etRegisterEmail);
-        etRegisterPassword = findViewById(R.id.etRegisterPassword);
-        etConfirmPassword = findViewById(R.id.etConfirmPassword); // Thêm ánh xạ ô xác nhận mật khẩu mới
-
-        // ĐÃ SỬA: Đổi ID tìm kiếm để khớp hoàn toàn với file XML mới của bạn
-        btnConfirmRegister = findViewById(R.id.btnRegisterSubmit);
-        tvBackToLogin = findViewById(R.id.btnBackToLogin);
-
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
-        // Lắng nghe trạng thái đăng ký từ Firebase gửi về
-        authViewModel.getIsAuthSuccess().observe(this, success -> {
-            if (success != null && success) {
-                Toast.makeText(RegisterActivity.this, "Đăng ký thành công!", Toast.LENGTH_SHORT).show();
-                // Đăng ký xong tự động đưa người dùng vào Màn hình chính
-                Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
-                startActivity(intent);
-                finish();
+        if (authViewModel.isLoggedIn()) {
+            openMain();
+            return;
+        }
+
+        setContentView(R.layout.activity_register);
+
+        tilRegisterEmail = findViewById(R.id.tilRegisterEmail);
+        tilRegisterPassword = findViewById(R.id.tilRegisterPassword);
+        tilConfirmPassword = findViewById(R.id.tilConfirmPassword);
+        etRegisterEmail = findViewById(R.id.etRegisterEmail);
+        etRegisterPassword = findViewById(R.id.etRegisterPassword);
+        etConfirmPassword = findViewById(R.id.etConfirmPassword);
+        btnRegisterSubmit = findViewById(R.id.btnRegisterSubmit);
+        progressRegister = findViewById(R.id.progressRegister);
+
+        observeViewModel();
+
+        btnRegisterSubmit.setOnClickListener(view -> attemptRegister());
+        findViewById(R.id.btnBackToLogin).setOnClickListener(view -> finish());
+    }
+
+    private void observeViewModel() {
+        authViewModel.getLoading().observe(this, loading -> {
+            boolean busy = Boolean.TRUE.equals(loading);
+            progressRegister.setVisibility(busy ? View.VISIBLE : View.GONE);
+            btnRegisterSubmit.setEnabled(!busy);
+        });
+
+        authViewModel.getAuthSuccess().observe(this, success -> {
+            if (Boolean.TRUE.equals(success)) {
+                authViewModel.clearAuthSuccess();
+                Toast.makeText(this, R.string.auth_register_success, Toast.LENGTH_SHORT).show();
+                openMain();
             }
         });
 
-        // Lắng nghe nếu có lỗi từ Firebase xảy ra
-        authViewModel.getErrorMessage().observe(this, msg -> {
-            if (msg != null) {
-                Toast.makeText(RegisterActivity.this, "Lỗi: " + msg, Toast.LENGTH_LONG).show();
+        authViewModel.getErrorMessage().observe(this, message -> {
+            if (message != null) {
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                authViewModel.clearError();
             }
         });
+    }
 
-        // Xử lý khi nhấn nút Xác nhận đăng ký
-        btnConfirmRegister.setOnClickListener(v -> {
-            String email = etRegisterEmail.getText().toString().trim();
-            String password = etRegisterPassword.getText().toString().trim();
-            String confirmPassword = etConfirmPassword.getText().toString().trim(); // Lấy dữ liệu ô xác nhận mật khẩu
+    private void attemptRegister() {
+        String email = textOf(etRegisterEmail);
+        String password = textOf(etRegisterPassword);
+        String confirmPassword = textOf(etConfirmPassword);
 
-            // Kiểm tra rỗng toàn bộ các trường
-            if (email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
-                Toast.makeText(this, "Vui lòng nhập đầy đủ thông tin!", Toast.LENGTH_SHORT).show();
-                return;
-            }
+        AuthFormValidator.Result result =
+                AuthFormValidator.validateRegister(email, password, confirmPassword);
+        showFieldError(tilRegisterEmail, result.emailError);
+        showFieldError(tilRegisterPassword, result.passwordError);
+        showFieldError(tilConfirmPassword, result.confirmPasswordError);
+        if (!result.isValid()) {
+            return;
+        }
 
-            // Kiểm tra độ dài mật khẩu chính
-            if (password.length() < 6) {
-                Toast.makeText(this, "Mật khẩu phải từ 6 ký tự trở lên!", Toast.LENGTH_SHORT).show();
-                return;
-            }
+        authViewModel.register(result.email, password);
+    }
 
-            // THÊM LOGIC: Kiểm tra xem mật khẩu nhập lại có khớp với mật khẩu ban đầu không
-            if (!password.equals(confirmPassword)) {
-                Toast.makeText(this, "Mật khẩu xác nhận không trùng khớp!", Toast.LENGTH_SHORT).show();
-                return;
-            }
+    private void showFieldError(TextInputLayout inputLayout, AuthFormValidator.FieldError error) {
+        if (error == null) {
+            inputLayout.setError(null);
+            return;
+        }
+        switch (error) {
+            case INVALID_EMAIL:
+                inputLayout.setError(getString(R.string.error_invalid_email));
+                break;
+            case PASSWORD_TOO_SHORT:
+                inputLayout.setError(getString(R.string.error_password_short));
+                break;
+            case PASSWORD_MISMATCH:
+                inputLayout.setError(getString(R.string.error_password_mismatch));
+                break;
+            case REQUIRED:
+            default:
+                inputLayout.setError(getString(R.string.error_required));
+                break;
+        }
+    }
 
-            // Gọi AuthViewModel tiến hành đăng ký tài khoản mới lên Firebase
-            authViewModel.registerUser(email, password);
-        });
+    private String textOf(TextInputEditText input) {
+        return input.getText() == null ? "" : input.getText().toString();
+    }
 
-        // Nhấn dòng chữ dưới cùng để quay lại màn hình đăng nhập nếu muốn
-        tvBackToLogin.setOnClickListener(v -> {
-            finish();
-        });
+    private void openMain() {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }

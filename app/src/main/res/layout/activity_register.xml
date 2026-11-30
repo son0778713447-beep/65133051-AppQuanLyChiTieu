@@ -21,7 +21,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="ĐĂNG KÝ TÀI KHOẢN"
+            android:text="@string/auth_register_title"
             android:textSize="26sp"
             android:textStyle="bold"
             android:textColor="#0F172A"
@@ -31,16 +31,17 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Tạo tài khoản để bắt đầu quản lý tài chính"
+            android:text="@string/auth_register_subtitle"
             android:textSize="14sp"
             android:textColor="#64748B"
             android:layout_marginBottom="40dp"/>
 
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilRegisterEmail"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Email"
+            android:hint="@string/auth_email"
             app:startIconDrawable="@android:drawable/sym_action_email"
             app:startIconTint="#64748B"
             app:boxStrokeColor="#0284C7"
@@ -60,10 +61,11 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilRegisterPassword"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Mật khẩu"
+            android:hint="@string/auth_password"
             app:startIconDrawable="@android:drawable/ic_lock_lock"
             app:startIconTint="#64748B"
             app:endIconMode="password_toggle"
@@ -85,17 +87,18 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilConfirmPassword"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Xác nhận mật khẩu"
+            android:hint="@string/auth_confirm_password"
             app:startIconDrawable="@android:drawable/ic_lock_lock"
             app:startIconTint="#64748B"
             app:endIconMode="password_toggle"
             app:endIconTint="#64748B"
             app:boxStrokeColor="#0284C7"
             app:hintTextColor="#0284C7"
-            android:layout_marginBottom="32dp"
+            android:layout_marginBottom="24dp"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -109,11 +112,19 @@
                 android:textColor="#1E293B"/>
         </com.google.android.material.textfield.TextInputLayout>
 
+        <ProgressBar
+            android:id="@+id/progressRegister"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone"
+            android:indeterminateTint="#0284C7"/>
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRegisterSubmit"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Đăng ký"
+            android:text="@string/auth_register"
             android:textSize="16sp"
             android:textStyle="bold"
             app:cornerRadius="12dp"
@@ -125,7 +136,7 @@
             android:id="@+id/btnBackToLogin"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="ĐÃ CÓ TÀI KHOẢN? ĐĂNG NHẬP NGAY"
+            android:text="@string/auth_have_account"
             android:textColor="#0284C7"
             android:textSize="14sp"
             style="@style/Widget.MaterialComponents.Button.TextButton"

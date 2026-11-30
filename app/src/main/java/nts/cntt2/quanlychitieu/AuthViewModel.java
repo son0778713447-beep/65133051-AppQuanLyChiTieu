@@ -3,44 +3,101 @@ package nts.cntt2.quanlychitieu;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
-import nts.cntt2.quanlychitieu.data.model.UserModel;
+
+import com.google.firebase.auth.FirebaseUser;
+
+import nts.cntt2.quanlychitieu.data.repository.AuthRepository;
+import nts.cntt2.quanlychitieu.data.repository.RepositoryCallback;
 
 public class AuthViewModel extends ViewModel {
-    private FirebaseAuth auth = FirebaseAuth.getInstance();
-    private FirebaseFirestore db = FirebaseFirestore.getInstance();
 
-    private MutableLiveData<Boolean> isAuthSuccess = new MutableLiveData<>();
-    private MutableLiveData<String> errorMessage = new MutableLiveData<>();
+    private final AuthRepository authRepository = new AuthRepository();
 
-    public LiveData<Boolean> getIsAuthSuccess() { return isAuthSuccess; }
-    public LiveData<String> getErrorMessage() { return errorMessage; }
+    private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
+    private final MutableLiveData<Boolean> authSuccess = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> resetEmailSent = new MutableLiveData<>();
+    private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
 
-    public void registerUser(String email, String password) {
-        auth.createUserWithEmailAndPassword(email, password)
-                .addOnCompleteListener(task -> {
-                    if (task.isSuccessful() && task.getResult().getUser() != null) {
-                        String uid = task.getResult().getUser().getUid();
-                        UserModel newUser = new UserModel(uid, email, 0.0, 5000000.0); // Hạn mức mặc định 5 triệu
-
-                        db.collection("users").document(uid).set(newUser)
-                                .addOnSuccessListener(aVoid -> isAuthSuccess.setValue(true))
-                                .addOnFailureListener(e -> errorMessage.setValue(e.getMessage()));
-                    } else {
-                        errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Đăng ký thất bại");
-                    }
-                });
+    public LiveData<Boolean> getLoading() {
+        return loading;
     }
 
-    public void loginUser(String email, String password) {
-        auth.signInWithEmailAndPassword(email, password)
-                .addOnCompleteListener(task -> {
-                    if (task.isSuccessful()) {
-                        isAuthSuccess.setValue(true);
-                    } else {
-                        errorMessage.setValue(task.getException() != null ? task.getException().getMessage() : "Sai tài khoản hoặc mật khẩu");
-                    }
-                });
+    public LiveData<Boolean> getAuthSuccess() {
+        return authSuccess;
+    }
+
+    public LiveData<Boolean> getResetEmailSent() {
+        return resetEmailSent;
+    }
+
+    public LiveData<String> getErrorMessage() {
+        return errorMessage;
+    }
+
+    public boolean isLoggedIn() {
+        return authRepository.isLoggedIn();
+    }
+
+    public void login(String email, String password) {
+        loading.setValue(true);
+        authRepository.login(email, password, new RepositoryCallback<FirebaseUser>() {
+            @Override
+            public void onSuccess(FirebaseUser result) {
+                loading.postValue(false);
+                authSuccess.postValue(true);
+            }
+
+            @Override
+            public void onError(String message) {
+                loading.postValue(false);
+                errorMessage.postValue(message);
+            }
+        });
+    }
+
+    public void register(String email, String password) {
+        loading.setValue(true);
+        authRepository.register(email, password, new RepositoryCallback<FirebaseUser>() {
+            @Override
+            public void onSuccess(FirebaseUser result) {
+                loading.postValue(false);
+                authSuccess.postValue(true);
+            }
+
+            @Override
+            public void onError(String message) {
+                loading.postValue(false);
+                errorMessage.postValue(message);
+            }
+        });
+    }
+
+    public void sendPasswordReset(String email) {
+        loading.setValue(true);
+        authRepository.sendPasswordResetEmail(email, new RepositoryCallback<Void>() {
+            @Override
+            public void onSuccess(Void result) {
+                loading.postValue(false);
+                resetEmailSent.postValue(true);
+            }
+
+            @Override
+            public void onError(String message) {
+                loading.postValue(false);
+                errorMessage.postValue(message);
+            }
+        });
+    }
+
+    public void clearAuthSuccess() {
+        authSuccess.setValue(null);
+    }
+
+    public void clearResetEmailSent() {
+        resetEmailSent.setValue(null);
+    }
+
+    public void clearError() {
+        errorMessage.setValue(null);
     }
 }
