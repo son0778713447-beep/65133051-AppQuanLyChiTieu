@@ -1,4 +1,4 @@
-package nts.cntt2.quanlychitieu;
+package nts.cntt2.quanlychitieu.data.model;
 
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.Exclude;

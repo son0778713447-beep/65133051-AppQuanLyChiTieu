@@ -10,6 +10,7 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
+import nts.cntt2.quanlychitieu.data.model.TransactionModel;
 import java.util.ArrayList;
 import java.util.List;
 

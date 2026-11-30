@@ -1,4 +1,4 @@
-package nts.cntt2.quanlychitieu;
+package nts.cntt2.quanlychitieu.data.model;
 
 public class UserModel {
     private String uid;

@@ -21,6 +21,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
+import nts.cntt2.quanlychitieu.data.model.TransactionModel;
+import nts.cntt2.quanlychitieu.data.model.UserModel;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;

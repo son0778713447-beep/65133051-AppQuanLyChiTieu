@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
+import nts.cntt2.quanlychitieu.data.model.UserModel;
 
 public class AuthViewModel extends ViewModel {
     private FirebaseAuth auth = FirebaseAuth.getInstance();
