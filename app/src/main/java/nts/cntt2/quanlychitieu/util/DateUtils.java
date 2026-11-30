@@ -68,4 +68,29 @@ public final class DateUtils {
         calendar.set(Calendar.MILLISECOND, 999);
         return calendar.getTimeInMillis();
     }
+
+    /**
+     * Giữ nguyên giờ/phút của mốc cũ, chỉ thay ngày (tháng 0-11 như DatePicker).
+     */
+    public static long withDate(long millis, int year, int month, int dayOfMonth) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(millis);
+        calendar.set(Calendar.YEAR, year);
+        calendar.set(Calendar.MONTH, month);
+        calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth);
+        return calendar.getTimeInMillis();
+    }
+
+    /**
+     * Giữ nguyên ngày của mốc cũ, chỉ thay giờ/phút.
+     */
+    public static long withTime(long millis, int hourOfDay, int minute) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(millis);
+        calendar.set(Calendar.HOUR_OF_DAY, hourOfDay);
+        calendar.set(Calendar.MINUTE, minute);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        return calendar.getTimeInMillis();
+    }
 }

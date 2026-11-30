@@ -73,4 +73,21 @@
     <string name="settings_logout">Đăng xuất</string>
     <string name="settings_logout_confirm">Bạn có chắc muốn đăng xuất khỏi tài khoản này không?</string>
     <string name="settings_version">Phiên bản %1$s</string>
+
+    <!-- Thêm / sửa giao dịch -->
+    <string name="add_title_new">Thêm giao dịch mới</string>
+    <string name="add_title_edit">Sửa giao dịch</string>
+    <string name="add_back">Quay lại</string>
+    <string name="add_expense">Chi tiêu</string>
+    <string name="add_income">Thu nhập</string>
+    <string name="add_amount">Số tiền (VND)</string>
+    <string name="add_category">Chọn danh mục</string>
+    <string name="add_note">Ghi chú thêm</string>
+    <string name="add_save">Lưu giao dịch</string>
+    <string name="add_update">Cập nhật giao dịch</string>
+    <string name="add_saved">Đã lưu giao dịch</string>
+    <string name="add_updated">Đã cập nhật giao dịch</string>
+    <string name="add_category_required">Vui lòng chọn danh mục</string>
+    <string name="add_pick_date">Chọn ngày</string>
+    <string name="add_pick_time">Chọn giờ</string>
 </resources>
