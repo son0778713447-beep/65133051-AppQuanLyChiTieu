@@ -35,6 +35,7 @@ import nts.cntt2.quanlychitieu.data.model.UserModel;
 import nts.cntt2.quanlychitieu.util.BudgetSummary;
 import nts.cntt2.quanlychitieu.util.DateUtils;
 import nts.cntt2.quanlychitieu.util.MoneyUtils;
+import nts.cntt2.quanlychitieu.util.WindowInsetsUtils;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -103,6 +104,7 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
         }
 
         setContentView(R.layout.activity_main);
+        WindowInsetsUtils.apply(this);
         bindViews();
         setupLists();
         setupSearchAndFilters();
@@ -319,7 +321,7 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
             pbBudget.setProgress(0);
             tvBudgetDisplay.setText(R.string.main_budget_unset);
             tvBudgetStatus.setText(R.string.main_budget_unset);
-            applyBudgetColors(R.color.wallet_green, R.color.budget_progress);
+            applyBudgetColors(R.color.wallet_gradient_start, R.color.budget_progress);
             return;
         }
 
@@ -333,12 +335,12 @@ public class MainActivity extends AppCompatActivity implements TransactionAdapte
             tvBudgetStatus.setText(
                     getString(R.string.main_budget_over, MoneyUtils.formatVnd(-summary.remaining))
             );
-            applyBudgetColors(R.color.wallet_red, R.color.wallet_expense_text);
+            applyBudgetColors(R.color.expense_red, R.color.wallet_expense_text);
         } else {
             tvBudgetStatus.setText(
                     getString(R.string.main_budget_left, MoneyUtils.formatVnd(summary.remaining))
             );
-            applyBudgetColors(R.color.wallet_green, R.color.budget_progress);
+            applyBudgetColors(R.color.wallet_gradient_start, R.color.budget_progress);
         }
     }
 

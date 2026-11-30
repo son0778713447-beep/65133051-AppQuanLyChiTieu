@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nền và chữ -->
+    <color name="surface">#0F172A</color>
+    <color name="surface_card">#1E293B</color>
+    <color name="surface_container">#243247</color>
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_muted">#64748B</color>
+    <color name="divider">#334155</color>
+    <color name="icon_background">#273449</color>
+    <color name="input_background">#111C2E</color>
+
+    <!-- Thương hiệu -->
+    <color name="brand_primary">#C7D2FE</color>
+    <color name="brand_primary_dark">#0A0F2E</color>
+    <color name="brand_primary_container">#312E81</color>
+    <color name="on_brand_primary_container">#E0E7FF</color>
+    <color name="on_brand_primary">#1E1B4B</color>
+    <color name="brand_accent">#38BDF8</color>
+    <color name="on_brand_accent">#082F49</color>
+    <color name="brand_gradient_start">#312E81</color>
+    <color name="brand_gradient_end">#0369A1</color>
+    <color name="nav_active_bg">#312E81</color>
+    <color name="nav_active_text">#E0E7FF</color>
+
+    <!-- Thu / chi -->
+    <color name="income_green">#4ADE80</color>
+    <color name="expense_red">#F87171</color>
+    <color name="income_soft">#14351F</color>
+    <color name="expense_soft">#3B1A1A</color>
+
+    <!-- Thẻ ví -->
+    <color name="wallet_gradient_start">#052E16</color>
+    <color name="wallet_gradient_mid">#064E3B</color>
+    <color name="wallet_gradient_end">#065F46</color>
+    <color name="wallet_text_soft">#DCFCE7</color>
+    <color name="wallet_income_text">#BBF7D0</color>
+    <color name="wallet_expense_text">#FECACA</color>
+    <color name="wallet_overlay">#2EFFFFFF</color>
+    <color name="wallet_status_over_bg">#66B91C1C</color>
+    <color name="wallet_status_over_text">#FEE2E2</color>
+
+    <!-- Ngân sách -->
+    <color name="budget_progress">#FCD34D</color>
+    <color name="budget_track">#33FFFFFF</color>
+
+    <!-- Avatar -->
+    <color name="avatar_bg">#312E81</color>
+    <color name="on_avatar_bg">#E0E7FF</color>
+
+    <!-- Biểu đồ -->
+    <color name="chart_1">#38BDF8</color>
+    <color name="chart_2">#FBBF24</color>
+    <color name="chart_3">#34D399</color>
+    <color name="chart_4">#F87171</color>
+    <color name="chart_5">#A78BFA</color>
+    <color name="chart_6">#F472B6</color>
+    <color name="chart_7">#2DD4BF</color>
+    <color name="chart_8">#94A3B8</color>
+</resources>

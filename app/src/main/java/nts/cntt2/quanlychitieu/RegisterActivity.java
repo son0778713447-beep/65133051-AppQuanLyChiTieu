@@ -14,6 +14,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import nts.cntt2.quanlychitieu.util.AuthFormValidator;
+import nts.cntt2.quanlychitieu.util.WindowInsetsUtils;
 
 public class RegisterActivity extends AppCompatActivity {
 
@@ -38,6 +39,7 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_register);
+        WindowInsetsUtils.apply(this);
 
         tilRegisterEmail = findViewById(R.id.tilRegisterEmail);
         tilRegisterPassword = findViewById(R.id.tilRegisterPassword);

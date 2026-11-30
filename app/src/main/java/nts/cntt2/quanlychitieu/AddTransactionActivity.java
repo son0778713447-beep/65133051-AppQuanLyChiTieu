@@ -24,6 +24,7 @@ import nts.cntt2.quanlychitieu.data.model.TransactionModel;
 import nts.cntt2.quanlychitieu.util.DateUtils;
 import nts.cntt2.quanlychitieu.util.MoneyUtils;
 import nts.cntt2.quanlychitieu.util.ValidationUtils;
+import nts.cntt2.quanlychitieu.util.WindowInsetsUtils;
 
 import java.util.Calendar;
 import java.util.Locale;
@@ -53,6 +54,7 @@ public class AddTransactionActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_transaction);
+        WindowInsetsUtils.apply(this);
 
         viewModel = new ViewModelProvider(this).get(AddTransactionViewModel.class);
         transactionId = getIntent().getStringExtra("transaction_id");

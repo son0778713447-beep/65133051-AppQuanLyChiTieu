@@ -20,6 +20,7 @@ import nts.cntt2.quanlychitieu.data.repository.AuthRepository;
 import nts.cntt2.quanlychitieu.data.repository.RepositoryCallback;
 import nts.cntt2.quanlychitieu.data.repository.TransactionRepository;
 import nts.cntt2.quanlychitieu.util.CsvExporter;
+import nts.cntt2.quanlychitieu.util.WindowInsetsUtils;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -57,6 +58,7 @@ public class SettingsActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_settings);
+        WindowInsetsUtils.apply(this);
 
         TextView tvAccountEmail = findViewById(R.id.tvAccountEmail);
         TextView tvVersion = findViewById(R.id.tvVersion);

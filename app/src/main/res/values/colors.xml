@@ -3,33 +3,54 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Thương hiệu -->
-    <color name="brand_primary">#1A237E</color>
-    <color name="brand_primary_dark">#0D1359</color>
-    <color name="brand_accent">#0284C7</color>
-
     <!-- Nền và chữ -->
     <color name="surface">#F5F7FA</color>
     <color name="surface_card">#FFFFFF</color>
+    <color name="surface_container">#EEF2F7</color>
     <color name="text_primary">#1E293B</color>
     <color name="text_secondary">#64748B</color>
-    <color name="text_muted">#9E9E9E</color>
+    <color name="text_muted">#94A3B8</color>
     <color name="divider">#E2E8F0</color>
     <color name="icon_background">#F0F4F8</color>
+    <color name="input_background">#F8FAFC</color>
+
+    <!-- Thương hiệu -->
+    <color name="brand_primary">#1A237E</color>
+    <color name="brand_primary_dark">#0D1359</color>
+    <color name="brand_primary_container">#E8EAF6</color>
+    <color name="on_brand_primary_container">#1A237E</color>
+    <color name="on_brand_primary">#FFFFFF</color>
+    <color name="brand_accent">#0284C7</color>
+    <color name="on_brand_accent">#FFFFFF</color>
+    <color name="brand_gradient_start">#0D1359</color>
+    <color name="brand_gradient_end">#0284C7</color>
+    <color name="nav_active_bg">#E0E7FF</color>
+    <color name="nav_active_text">#1A237E</color>
 
     <!-- Thu / chi -->
     <color name="income_green">#2E7D32</color>
     <color name="expense_red">#C62828</color>
-    <color name="wallet_green">#2E7D32</color>
-    <color name="wallet_red">#B71C1C</color>
-    <color name="wallet_text_soft">#E0F2F1</color>
-    <color name="wallet_income_text">#C8E6C9</color>
-    <color name="wallet_expense_text">#FFCDD2</color>
-    <color name="wallet_overlay">#33FFFFFF</color>
+    <color name="income_soft">#E8F5E9</color>
+    <color name="expense_soft">#FFEBEE</color>
+
+    <!-- Thẻ ví -->
+    <color name="wallet_gradient_start">#14532D</color>
+    <color name="wallet_gradient_mid">#166534</color>
+    <color name="wallet_gradient_end">#15803D</color>
+    <color name="wallet_text_soft">#DCFCE7</color>
+    <color name="wallet_income_text">#BBF7D0</color>
+    <color name="wallet_expense_text">#FECACA</color>
+    <color name="wallet_overlay">#2EFFFFFF</color>
+    <color name="wallet_status_over_bg">#66B91C1C</color>
+    <color name="wallet_status_over_text">#FEE2E2</color>
 
     <!-- Ngân sách -->
-    <color name="budget_progress">#DEFF9A</color>
-    <color name="budget_track">#4CAF50</color>
+    <color name="budget_progress">#FDE68A</color>
+    <color name="budget_track">#33FFFFFF</color>
+
+    <!-- Avatar -->
+    <color name="avatar_bg">#E0E7FF</color>
+    <color name="on_avatar_bg">#1A237E</color>
 
     <!-- Biểu đồ -->
     <color name="chart_1">#0284C7</color>

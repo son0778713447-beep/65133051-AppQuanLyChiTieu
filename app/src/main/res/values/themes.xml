@@ -1,21 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Giao diện sáng cố định để bảng màu ví/ngân sách luôn tương phản tốt. -->
-    <style name="Base.Theme.QuanLyChiTieu" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Base.Theme.QuanLyChiTieu" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand_primary</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/brand_primary</item>
-        <item name="colorOnPrimaryContainer">@color/white</item>
+        <item name="colorOnPrimary">@color/on_brand_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_brand_primary_container</item>
         <item name="colorSecondary">@color/brand_accent</item>
-        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorOnSecondary">@color/on_brand_accent</item>
+        <item name="colorSecondaryContainer">@color/nav_active_bg</item>
+        <item name="colorOnSecondaryContainer">@color/nav_active_text</item>
         <item name="colorSurface">@color/surface_card</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorSurfaceVariant">@color/surface</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_card</item>
+        <item name="colorSurfaceContainerLow">@color/surface_card</item>
+        <item name="colorSurfaceContainer">@color/surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_card</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_container</item>
+        <item name="colorOutline">@color/divider</item>
+        <item name="colorError">@color/expense_red</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="colorErrorContainer">@color/expense_soft</item>
+        <item name="colorOnErrorContainer">@color/expense_red</item>
+        <item name="android:colorAccent">@color/brand_accent</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_muted</item>
         <item name="android:windowBackground">@color/surface</item>
-        <item name="android:statusBarColor">@color/brand_primary</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:navigationBarColor">@color/brand_primary_dark</item>
-        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
     </style>
 
